@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="東京旅行規劃儀表板：行程、預算與行李清單，離線也能使用。">
+    <title>東京散策 | 旅行儀表板</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主要導覽">
+        <a class="brand" href="#" aria-label="東京散策首頁">
+          <span class="brand-mark" aria-hidden="true">東</span>
+          <span><strong>東京散策</strong><small>TRIP PLANNER</small></span>
+        </a>
+        <div class="trip-switcher">
+          <span class="eyebrow">目前旅程</span>
+          <strong>東京・冬日小旅行</strong>
+          <span class="trip-dates">12.09 — 12.13 <span class="status-dot"></span></span>
+        </div>
+        <nav class="main-nav">
+          <span class="nav-caption">行程管理</span>
+          <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span>旅程總覽</button>
+          <button class="nav-link" data-view="itinerary"><span class="nav-icon">▤</span>每日行程</button>
+          <button class="nav-link" data-view="running"><span class="nav-icon">↗</span>跑步路線</button>
+          <button class="nav-link" data-view="expenses"><span class="nav-icon">￥</span>旅費記帳</button>
+          <button class="nav-link" data-view="checklist"><span class="nav-icon">✓</span>行李清單</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="offline-card">
+            <span class="offline-icon" aria-hidden="true">↯</span>
+            <div><strong>離線也能使用</strong><small>行程已儲存在此裝置</small></div>
+          </div>
+          <button class="install-button" id="install-button" hidden>安裝旅行 PWA <span>↓</span></button>
+          <p class="sidebar-note">Made for slow days in Tokyo <span>✳</span></p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">東</span><strong>東京散策</strong></div>
+          <div class="breadcrumb"><span>我的旅程</span><span class="crumb-separator">/</span><strong id="page-title">旅程總覽</strong></div>
+          <div class="topbar-actions">
+            <span class="connection-status"><i id="connection-dot"></i><span id="connection-label">已連線</span></span>
+            <button class="avatar" aria-label="旅程設定" title="旅程設定">A</button>
+          </div>
+        </header>
+
+        <section class="view active" id="view-overview" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow welcome-eyebrow">WEDNESDAY, DECEMBER 09, 2026 <span>✳</span></p>
+              <h1 id="welcome-title">東京，<em>慢慢逛。</em></h1>
+              <p class="welcome-copy">五天四夜的城市散策，從喜歡的節奏開始。</p>
+            </div>
+            <button class="button button-dark" data-open-dialog="activity-dialog"><span>＋</span> 新增行程</button>
+          </div>
+
+          <article class="hero-card">
+            <div class="hero-copy">
+              <span class="hero-label"><span class="status-dot"></span> 下一站・DAY 01</span>
+              <h2>在東京，留一點<br>給不期而遇。</h2>
+              <p>抵達後先到飯店放行李，再去淺草寺與仲見世通散步。</p>
+              <button class="text-button" data-view-link="itinerary">查看今日行程 <span>↗</span></button>
+            </div>
+            <div class="hero-graphic" aria-hidden="true">
+              <svg class="hero-art" viewBox="0 0 760 340" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="hero-sky" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f4ead8"/>
+                    <stop offset="1" stop-color="#c9dce0"/>
+                  </linearGradient>
+                  <linearGradient id="hero-water" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#577f91"/>
+                    <stop offset="1" stop-color="#294b63"/>
+                  </linearGradient>
+                  <pattern id="hero-paper" width="38" height="38" patternUnits="userSpaceOnUse">
+                    <path d="M0 37.5H38" stroke="#fff" stroke-opacity=".22"/>
+                    <circle cx="4" cy="5" r="1" fill="#b9a98e" fill-opacity=".12"/>
+                  </pattern>
+                </defs>
+                <rect width="760" height="340" fill="url(#hero-sky)"/>
+                <rect width="760" height="340" fill="url(#hero-paper)"/>
+                <circle cx="575" cy="95" r="49" fill="#d87559"/>
+                <path d="M300 267 455 105q16-17 31 0l179 162Z" fill="#6d8da0"/>
+                <path d="m430 132 25-27q16-17 31 0l39 35-26-12-17 18-21-19-19 18-17-12Z" fill="#f3eee1"/>
+                <path d="M0 246q45-17 91 0t91 0 91 0 91 0 91 0 91 0 91 0 91 0 91 0 91 0v94H0Z" fill="#9cb5ad"/>
+                <g fill="#344c5a">
+                  <path d="m73 248 61-20 61 20H73Zm9-8 52-17 52 17H82Zm11-9 41-15 42 15H93Z"/>
+                  <path d="M105 238h58v31h-58zM113 211h42v27h-42zM120 189h28v22h-28z"/>
+                  <path d="m99 271 35-17 35 17H99Zm-8 8 43-16 43 16H91Zm-7 9 50-16 51 16H84Z"/>
+                </g>
+                <g fill="#d87559">
+                  <path d="m119 189 15-24 15 24h-30Zm-11 23 26-18 27 18h-53Zm-14 27 40-20 42 20h-82Z"/>
+                </g>
+                <g fill="#e7c98f">
+                  <rect x="131" y="221" width="7" height="8" rx="1"/>
+                  <rect x="131" y="246" width="7" height="9" rx="1"/>
+                  <rect x="130" y="268" width="9" height="10" rx="1"/>
+                </g>
+                <path d="M0 274q90-24 180 0t180 0 180 0 180 0 180 0v66H0Z" fill="url(#hero-water)"/>
+                <path d="M0 294q68-19 136 0t136 0 136 0 136 0 136 0 136 0" fill="none" stroke="#b8d0cf" stroke-opacity=".65" stroke-width="3"/>
+                <path d="M0 315q56-14 112 0t112 0 112 0 112 0 112 0 112 0 112 0" fill="none" stroke="#d7e3dc" stroke-opacity=".5" stroke-width="2"/>
+                <path d="M265 70q21-13 42 0-21 13-42 0Zm53 21q16-10 32 0-16 10-32 0Z" fill="none" stroke="#fffaf0" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span class="graphic-stamp">浅草</span>
+              <span class="graphic-caption">ASAKUSA · TOKYO</span>
+            </div>
+            <div class="hero-index">01 <span>/ 05</span></div>
+          </article>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-heading"><span>旅程倒數</span><span class="stat-icon mint">◷</span></div>
+              <strong>4 <small>天後出發</small></strong>
+              <div class="progress-track"><span style="width: 20%"></span></div>
+              <p>準備進度 <b id="packing-progress">0%</b></p>
+            </article>
+            <article class="stat-card budget-stat">
+              <div class="stat-heading"><span>旅費概況</span><span class="stat-icon peach">￥</span></div>
+              <strong id="budget-spent">¥0</strong>
+              <div class="budget-row"><span>預算 ¥80,000</span><b id="budget-percent">0%</b></div>
+              <div class="progress-track peach-track"><span id="budget-progress" style="width: 0%"></span></div>
+            </article>
+            <article class="stat-card weather-stat">
+              <div class="stat-heading"><span>12月的東京</span><span class="stat-icon blue">☼</span></div>
+              <strong id="weather-summary">載入天氣中…</strong>
+              <p class="weather-note" id="weather-note">查詢 12/9–12/13 每日預報</p>
+            </article>
+          </div>
+
+          <section class="weather-forecast-section" aria-labelledby="weather-forecast-title">
+            <div class="weather-forecast-heading">
+              <div><p class="eyebrow">TOKYO · DEC 09–13</p><h2 id="weather-forecast-title">每日天氣</h2></div>
+              <div class="weather-forecast-meta"><span id="weather-status" role="status" aria-live="polite">正在取得預報…</span></div>
+            </div>
+            <div class="weather-forecast-grid" id="weather-forecast-list"></div>
+            <p class="weather-attribution">預報資料：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · 東京淺草附近</p>
+          </section>
+
+          <section class="flight-section" aria-labelledby="flight-heading">
+            <div class="flight-section-heading">
+              <div><p class="eyebrow">FLIGHT DETAILS</p><h2 id="flight-heading">航班資訊</h2></div>
+              <span>時間皆為當地時間</span>
+            </div>
+            <div class="flight-list" id="flight-list"></div>
+          </section>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR PLAN</p><h2>旅程一覽</h2></div>
+            <button class="text-button subtle-button" data-view-link="itinerary">全部行程 <span>→</span></button>
+          </div>
+          <div class="overview-bottom">
+            <article class="today-card">
+              <div class="card-title-row"><div><span class="day-tag">DAY 01</span><h3>淺草・抵達日</h3></div><span class="date-label">12月09日・週三</span></div>
+              <div id="overview-schedule" class="mini-schedule"></div>
+            </article>
+            <article class="check-card">
+              <div class="card-title-row"><div><span class="eyebrow">BEFORE YOU GO</span><h3>出發準備</h3></div><button class="icon-button" data-view-link="checklist" aria-label="查看全部清單">↗</button></div>
+              <div class="check-summary"><div class="check-ring"><span id="check-ring-label">0%</span></div><div><strong id="check-summary-title">準備中</strong><p id="check-summary-copy">勾選物品，整理你的行李。</p></div></div>
+              <button class="text-button checklist-link" data-view-link="checklist">整理行李清單 <span>→</span></button>
+            </article>
+            <article class="stay-card">
+              <span class="eyebrow">YOUR STAY</span>
+              <div class="stay-card-title"><span class="stat-icon mint">⌂</span><h3 id="stay-name"></h3></div>
+              <p id="stay-address"></p>
+              <ul class="stay-directions" id="stay-directions" aria-label="飯店交通指南"></ul>
+              <a class="text-button" id="stay-map-link" target="_blank" rel="noopener noreferrer">開啟 Google 地圖 <span>↗</span></a>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-itinerary" aria-labelledby="itinerary-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">FIVE DAYS IN TOKYO</p><h1 id="itinerary-title">每日行程</h1><p class="welcome-copy">依照當天心情調整，所有變更會自動儲存。</p></div>
+            <button class="button button-dark" data-open-dialog="activity-dialog"><span>＋</span> 新增行程</button>
+          </div>
+          <div class="day-tabs" id="day-tabs" role="tablist" aria-label="選擇旅行日期"></div>
+          <div class="itinerary-layout">
+            <div class="day-panel">
+              <div class="day-panel-heading"><div><span class="eyebrow" id="selected-day-label">DAY 01 · WEDNESDAY</span><h2 id="selected-day-title">淺草・抵達日</h2></div><span class="day-weather" id="selected-day-weather">等待天氣預報</span></div>
+              <div class="timeline" id="timeline"></div>
+            </div>
+            <aside class="day-aside">
+                <span class="eyebrow">DAY NOTE</span><h3 id="day-note-title">旅程小提醒</h3><p id="day-note-copy"></p>
+              <div class="aside-divider"></div>
+              <span class="eyebrow">小提醒</span><p class="tip-text">熱門店家可能需要排隊，出發前請確認營業時間與交通資訊。</p>
+              <button class="text-button" data-open-dialog="activity-dialog">＋ 加一個景點</button>
+            </aside>
+          </div>
+          <div class="day-info-grid">
+            <section class="day-info-card transport-card" aria-labelledby="daily-transport-title">
+              <div class="day-info-heading"><div><p class="eyebrow">GETTING AROUND</p><h2 id="daily-transport-title">今日交通</h2></div><span class="stat-icon mint" aria-hidden="true">↗</span></div>
+              <div id="daily-transport-list" class="transport-leg-list"></div>
+              <p class="transport-disclaimer">成人 IC 票價與車程為概算；班次及實際路線請出發前查看即時地圖。</p>
+            </section>
+            <section class="day-info-card shopping-card" aria-labelledby="shopping-title">
+              <div class="day-info-heading"><div><p class="eyebrow">SHOPPING CHECKLIST</p><h2 id="shopping-title">今日待買</h2></div><span class="shopping-progress" id="shopping-progress">0 / 0 已買</span></div>
+              <div id="shopping-items" class="shopping-store-list"></div>
+              <p class="shopping-disclaimer">勾選狀態會自動儲存在此裝置。</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-running" aria-labelledby="running-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">RUN IN TOKYO</p><h1 id="running-title">跑步路線</h1><p class="welcome-copy">從淺草住宿附近出發，依當天狀況選一條舒服的路線。</p></div>
+          </div>
+          <div class="running-intro"><span class="stat-icon mint">↗</span><p>每條路線皆附完整 GPX 軌跡與地圖；依距離、天氣及體力挑選，出發前確認路況與沿途動線。</p></div>
+          <div class="running-route-grid" id="running-route-list"></div>
+          <aside class="running-safety"><span class="eyebrow">RUN SAFE</span><strong>跑得舒服，也要注意安全</strong><p>留意路口、自行車與河岸人流；夜跑選明亮路段，並依天氣補水、適時折返。</p></aside>
+        </section>
+
+        <section class="view" id="view-expenses" aria-labelledby="expenses-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">TRIP BUDGET</p><h1 id="expenses-title">旅費記帳</h1><p class="welcome-copy">隨手記下每一筆，掌握旅程中的花費。</p></div>
+            <button class="button button-dark" data-open-dialog="expense-dialog"><span>＋</span> 記一筆</button>
+          </div>
+          <div class="expense-overview">
+            <article class="expense-total-card"><span class="eyebrow">目前總花費</span><strong id="expense-total">¥0</strong><p>旅程預算 ¥80,000</p><div class="progress-track peach-track"><span id="expense-progress" style="width: 0%"></span></div></article>
+            <article class="expense-hint"><span class="stat-icon mint">✳</span><div><strong>旅行預算小提醒</strong><p id="expense-hint-copy">開始記帳後，就能看到你的預算使用狀況。</p></div></article>
+          </div>
+          <div class="section-heading expense-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>消費紀錄</h2></div><label class="filter-label">幣別 <select id="currency-select" aria-label="選擇顯示幣別"><option value="JPY">JPY 日圓</option><option value="TWD">TWD 新台幣估算</option></select></label></div>
+          <div class="expense-list" id="expense-list"></div>
+        </section>
+
+        <section class="view" id="view-checklist" aria-labelledby="checklist-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">PACK LIGHT, TRAVEL FAR</p><h1 id="checklist-title">行李清單</h1><p class="welcome-copy">準備好了就勾起來，進度會自動幫你記住。</p></div>
+          </div>
+          <div class="checklist-top">
+            <div><span class="eyebrow">PACKING PROGRESS</span><strong id="checklist-count">0 / 0</strong></div>
+            <div class="large-progress"><span id="checklist-progress-bar"></span></div>
+            <span id="checklist-percent">0%</span>
+          </div>
+          <div class="packing-columns" id="packing-columns"></div>
+          <form id="packing-form" class="add-packing-form"><label class="sr-only" for="packing-input">新增行李項目</label><input id="packing-input" name="item" type="text" placeholder="還有什麼要帶？" maxlength="60" required><button class="button button-dark" type="submit">＋ 新增項目</button></form>
+        </section>
+
+        <footer class="page-footer"><span>東京散策・2026</span><span id="save-status">變更自動儲存於此裝置</span></footer>
+      </main>
+    </div>
+
+    <dialog class="form-dialog" id="activity-dialog" aria-labelledby="activity-dialog-title">
+      <form id="activity-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="activity-dialog-title">新增行程</h2></div><button class="icon-button close-dialog" type="button" aria-label="關閉">×</button></div>
+        <label>行程名稱<input name="title" type="text" placeholder="例如：在咖啡店休息" maxlength="70" required></label>
+        <div class="form-row"><label>日期<select name="day" id="activity-day"></select></label><label>時間<input name="time" type="time" value="15:00" required></label></div>
+        <label>地點<input name="place" type="text" placeholder="選填，例如：淺草寺" maxlength="70"></label>
+        <div class="dialog-actions"><button class="button button-light close-dialog" type="button">取消</button><button class="button button-dark" type="submit">加入行程</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="form-dialog" id="expense-dialog" aria-labelledby="expense-dialog-title">
+      <form id="expense-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">KEEP TRACK</p><h2 id="expense-dialog-title">記一筆花費</h2></div><button class="icon-button close-dialog" type="button" aria-label="關閉">×</button></div>
+        <label>消費項目<input name="title" type="text" placeholder="例如：午餐" maxlength="60" required></label>
+        <div class="form-row"><label>金額（日圓）<input name="amount" type="number" min="1" step="1" placeholder="1200" required></label><label>分類<select name="category"><option>餐飲</option><option>交通</option><option>購物</option><option>門票</option><option>住宿</option><option>其他</option></select></label></div>
+        <div class="dialog-actions"><button class="button button-light close-dialog" type="button">取消</button><button class="button button-dark" type="submit">儲存紀錄</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
