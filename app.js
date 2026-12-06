@@ -1,4 +1,4 @@
-import { categories, dailyTransport, flights, initialState, initialWeatherForecast, lodging, runningRoutes, tripBudget, tripDays } from "./data.js";
+import { backupPlaces, categories, dailyTransport, flights, initialState, initialWeatherForecast, lodging, runningRoutes, tripBudget, tripDays } from "./data.js";
 import { loadState, saveState } from "./storage.js";
 
 const state = loadState(initialState);
@@ -280,6 +280,37 @@ function renderDayTabs() {
     </button>`).join("");
 }
 
+function renderBackupPlaces() {
+  const optionCount = backupPlaces.reduce((total, place) => total + place.options.length, 0);
+  $("#backup-places-count").textContent = `${backupPlaces.length} 個景點・${optionCount} 間分店`;
+  $("#backup-place-list").innerHTML = backupPlaces.map((place, placeIndex) => `
+    <article class="backup-place-card">
+      <div class="backup-place-card-heading">
+        <div><span class="backup-place-number">備選 ${String(placeIndex + 1).padStart(2, "0")}</span><h3>${escapeHTML(place.name)}</h3></div>
+        <p>${escapeHTML(place.note)}</p>
+      </div>
+      <div class="backup-place-options">${place.options.map((option, optionIndex) => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(option.address)}`;
+          const facts = option.facts || [];
+        return `
+          <article class="backup-place-option">
+            <div class="backup-place-option-heading">
+              <span>分店 ${String(optionIndex + 1).padStart(2, "0")}</span>
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer">查看地圖 ↗</a>
+            </div>
+            <h4>${escapeHTML(option.name)}</h4>
+            <p class="backup-place-address">${escapeHTML(option.address)}</p>
+            ${option.landmark || facts.length ? `<dl class="backup-place-facts">
+              ${option.landmark ? `<div><dt>位置</dt><dd>${escapeHTML(option.landmark)}</dd></div>` : ""}
+              ${facts.map((fact) => `<div><dt>${escapeHTML(fact.label)}</dt><dd>${escapeHTML(fact.value)}</dd></div>`).join("")}
+            </dl>` : ""}
+            ${option.entry ? `<p class="backup-place-entry"><strong>進店方式</strong>${escapeHTML(option.entry)}</p>` : ""}
+            <div class="backup-place-access"><strong>交通方式</strong><ul>${option.access.map((route) => `<li>${escapeHTML(route)}</li>`).join("")}</ul></div>
+          </article>`;
+      }).join("")}</div>
+    </article>`).join("");
+}
+
 function renderDailyTransport(dayId) {
     const legs = dailyTransport[dayId] || [];
     $("#daily-transport-list").innerHTML = legs.map((leg, index) => {
@@ -508,6 +539,7 @@ function renderRunningRoutes() {
 function renderAll() {
   renderOverview();
   renderItinerary();
+  renderBackupPlaces();
   renderRunningRoutes();
   renderExpenses();
   renderChecklist();
@@ -517,7 +549,7 @@ function switchView(view) {
   activeView = view;
   $$(".view").forEach((section) => section.classList.toggle("active", section.id === `view-${view}`));
   $$(".nav-link").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
-  $("#page-title").textContent = ({ overview: "旅程總覽", itinerary: "每日行程", running: "跑步路線", expenses: "旅費記帳", checklist: "行李清單" })[view];
+  $("#page-title").textContent = ({ overview: "旅程總覽", itinerary: "每日行程", backup: "備選地點", running: "跑步路線", expenses: "旅費記帳", checklist: "行李清單" })[view];
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 

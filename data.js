@@ -70,6 +70,105 @@ export const tripDays = [
   }
 ];
 
+export const backupPlaces = [
+  {
+    name: "藍瓶咖啡",
+    note: "依當天動線選一間即可，尚未確定前不排入正式行程。",
+    options: [
+      {
+        name: "池袋店",
+        address: "〒171-0022 東京都豊島区南池袋2-23-7",
+        landmark: "南池袋公園對面",
+        facts: [
+          { label: "營業時間", value: "每日 08:00–20:00" },
+          { label: "年末年初", value: "2026/12/31–2027/01/01 公休" }
+        ],
+        access: ["池袋站步行約 3–5 分鐘"]
+      },
+      {
+        name: "銀座店",
+        address: "〒104-0061 東京都中央區銀座 6-10-1 GINZA SIX B2F",
+        facts: [
+          { label: "營業時間", value: "每日 08:00–20:30" },
+          { label: "年末年初", value: "2026/12/31 08:00–18:00；2027/01/01–01/02 公休" }
+        ],
+        entry: "從 GINZA SIX 館內前往，可走右側玻璃門（07:00 開放），搭手扶梯至 2 樓，再轉電梯下至 B2；出電梯後左轉。也可從銀座站連通道前往。",
+        access: [
+          "銀座站：A2 或 A3 出口旁地下連通道直通 GINZA SIX 地下樓層，雨天也方便。",
+          "東銀座站：A1 出口步行前往。",
+          "銀座一丁目站：9 號出口步行前往。",
+          "有樂町站：銀座口步行前往。"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Aminovito 補給品",
+    note: "前往新宿或上野時，可依當天動線選一間補給店；未提供的營業時間請出發前再確認。",
+    options: [
+      {
+        name: "Alpen TOKYO",
+        address: "〒160-0022 東京都新宿區新宿3丁目23-7 ユニカビル（Unika 大樓，B2F～8F）",
+        access: [
+          "從 JR 新宿站東口步行約 1 分鐘。",
+          "也可經地下街「新宿 Subnade」直通。"
+        ]
+      },
+      {
+        name: "アートスポーツ 本店",
+        address: "東京都台東区上野3-25-10 松坂屋パークプレイス24 1F＆2F",
+        access: ["JR「御徒町駅」步行約 1 分鐘。"]
+      },
+      {
+        name: "SPORTS ZYUEN Benex Shop",
+        address: "〒110-0005 東京都台東区上野6-9-3",
+        facts: [
+          { label: "營業時間", value: "每日 10:30–20:00" },
+          { label: "公休日", value: "全年無休" }
+        ],
+        access: [
+          "從 JR 御徒町站步行約 1–3 分鐘。",
+          "從都營大江戶線上野御徒町站步行約 1 分鐘。"
+        ]
+      }
+    ]
+  },
+  {
+    name: "Tabio（靴下屋）",
+    note: "依行程地點選擇池袋、六本木或銀座分店；出發前可再確認百貨樓層與營業資訊。",
+    options: [
+      {
+        name: "Tabio 東武池袋店",
+        address: "〒171-0021 東京都豊島区西池袋1-1-25 東武百貨店池袋店",
+        facts: [
+          { label: "女裝商品", value: "1F 婦人服飾雜貨區" },
+          { label: "男裝商品", value: "5F 3番地 靴下・ハンカチ売場" }
+        ],
+        access: [
+          "JR、東武東上線及東京 Metro 各線「池袋站」直結。",
+          "西武池袋線「池袋站」步行約 5 分鐘。"
+        ]
+      },
+      {
+        name: "Tabio 六本木ヒルズ店",
+        address: "〒106-6108 東京都港区六本木6-10-1 六本木ヒルズ 森タワー ウエストウォーク3F",
+        access: [
+          "東京 Metro 日比谷線「六本木站」1C 出口直結。",
+          "都營地下鐵大江戶線「六本木站」3 號出口步行約 4 分鐘。"
+        ]
+      },
+      {
+        name: "Tabio Japan GINZA SIX店",
+        address: "〒104-0061 東京都中央区銀座6-10-1 GINZA SIX 4階4-24区画",
+        access: [
+          "東京 Metro「銀座站」A3 出口步行約 2 分鐘。",
+          "東京 Metro「東銀座站」A1 出口步行約 3 分鐘。"
+        ]
+      }
+    ]
+  }
+];
+
 export const dailyTransport = {
   "2026-12-09": [
     { origin: "Narita Airport Terminal 2", destination: "Asakusa Station Tokyo", from: "成田機場 → 淺草", line: "京成 Access 特快，直通都營淺草線", duration: "約 60 分", fare: 1400, mode: "transit" }
