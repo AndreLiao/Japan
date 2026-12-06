@@ -29,7 +29,7 @@ export const tripDays = [
   {
     id: "2026-12-11", short: "11", weekday: "週五", english: "FRIDAY", title: "銀杏・原宿・晴空塔・澀谷",
     noteTitle: "電器先核對電壓",
-    note: "外苑銀杏與原宿順遊；代代木公園 5 km 跑步遇雨取消。日本 100V，購買前確認標示 100–240V；日本版 Dyson 不適合直接帶回台灣，重型電鍋可考慮日本 Amazon 寄送。",
+    note: "外苑銀杏與原宿順遊。日本 100V，購買前確認標示 100–240V；日本版 Dyson 不適合直接帶回台灣，重型電鍋可考慮日本 Amazon 寄送。",
     rainPlan: {
       note: "此豐洲方案會取代原本戶外散步與部分購物行程；teamLab Planets 必須先預約指定時段，確認有票並決定改行程後再採用。",
       activities: [
@@ -41,9 +41,9 @@ export const tripDays = [
     }
   },
   {
-    id: "2026-12-12", short: "12", weekday: "週六", english: "SATURDAY", title: "東大銀杏・皇居・點燈馬拉松",
+    id: "2026-12-12", short: "12", weekday: "週六", english: "SATURDAY", title: "東大銀杏・築地・點燈馬拉松",
     noteTitle: "冷雨日・購物主力",
-    note: "依序走東大、皇居、築地、銀座、丸之內、東京車站、六本木。皇居跑步逆時針；大雨時取消戶外跑步，晚上可搭計程車回淺草。若雨勢轉小，六本木可多留 30 分鐘；活動時間以現場公告為準。",
+    note: "依序走東大、築地、銀座、丸之內、東京車站、六本木。若雨勢轉小，六本木可多留 30 分鐘；活動時間以現場公告為準。",
     rainPlan: {
       note: "週六人潮較多，晴空塔與室內景點提早入場；展望台能見度差時，可取消上塔，把時間留給 Solamachi、水族館或天文館。門票與營業時間依官方公告確認。",
       activities: [
@@ -211,7 +211,7 @@ export const dailyTransport = {
   ],
   "2026-12-11": [
     { origin: "Asakusa Station Tokyo", destination: "Aoyama-itchome Station Tokyo", from: "淺草 → 外苑銀杏大道", line: "東京 Metro 銀座線直達青山一丁目，步行約 5 分", duration: "約 30–35 分", fare: 260, mode: "transit" },
-    { origin: "Meiji Jingu Gaien", destination: "Meiji Shrine Tokyo", from: "外苑 → 原宿／代代木公園", line: "步行串聯景點", duration: "約 15–20 分", fare: 0, mode: "walking" },
+    { origin: "Meiji Jingu Gaien", destination: "Meiji Shrine Tokyo", from: "外苑 → 原宿／明治神宮", line: "步行串聯景點", duration: "約 15–20 分", fare: 0, mode: "walking" },
     { origin: "Harajuku Station Tokyo", destination: "Oshiage Station Tokyo", from: "原宿 → 晴空塔／押上", line: "JR 山手線至澀谷，轉東京 Metro 半藏門線", duration: "約 30–35 分", fare: 400, mode: "transit" },
     { origin: "Oshiage Station Tokyo", destination: "Akihabara Station Tokyo", from: "晴空塔／押上 → 秋葉原", line: "都營淺草線到淺草橋，轉 JR 總武線", duration: "約 15–20 分", fare: 330, mode: "transit" },
     { origin: "Akihabara Station Tokyo", destination: "Ueno Station Tokyo", from: "秋葉原 → 上野", line: "JR 山手線或京濱東北線", duration: "約 4 分", fare: 150, mode: "transit" },
@@ -219,12 +219,11 @@ export const dailyTransport = {
   ],
   "2026-12-12": [
     { origin: "Asakusa Station Tokyo", destination: "Hongo-sanchome Station Tokyo", from: "淺草 → 東京大學本鄉校區", line: "銀座線到上野，步行轉都營大江戶線至本鄉三丁目", duration: "約 20–25 分", fare: 330, mode: "transit" },
-    { origin: "Hongo-sanchome Station Tokyo", destination: "Imperial Palace Tokyo", from: "本鄉 → 皇居", line: "東京 Metro 丸之內線至霞關，步行到皇居跑步入口", duration: "約 15–20 分", fare: 180, mode: "transit" },
-    { origin: "Kasumigaseki Station Tokyo", destination: "Tsukiji Station Tokyo", from: "皇居 → 築地", line: "日比谷線由霞關直達築地", duration: "約 15 分", fare: 180, mode: "transit" },
+    { origin: "Hongo-sanchome Station Tokyo", destination: "Tsukijishijo Station Tokyo", from: "本鄉 → 築地", line: "都營大江戶線直達築地市場站，步行至築地場外市場", duration: "約 20–25 分", fare: 220, mode: "transit" },
     { origin: "Tsukiji Outer Market Tokyo", destination: "Ginza Six Tokyo", from: "築地 → 銀座", line: "步行", duration: "約 15 分", fare: 0, mode: "walking" },
     { origin: "Ginza Station Tokyo", destination: "Tokyo Station Tokyo", from: "銀座 → 東京車站", line: "丸之內線一站，或步行", duration: "約 5–15 分", fare: 180, mode: "transit" },
     { origin: "Tokyo Station Tokyo", destination: "Roppongi Station Tokyo", from: "東京車站 → 六本木", line: "丸之內線到霞關，轉日比谷線", duration: "約 20–25 分", fare: 210, mode: "transit" },
-    { origin: "Roppongi Hills Tokyo", destination: "OMO3 Asakusa Tokyo", from: "六本木 → 淺草", line: "大雨時建議搭計程車", duration: "約 25 分", fare: "依跳表", mode: "driving" }
+    { origin: "Roppongi Station Tokyo", destination: "Asakusa Station Tokyo", from: "六本木 → 淺草", line: "東京 Metro 日比谷線至銀座，轉東京 Metro 銀座線至淺草", duration: "約 35–40 分", fare: 260, mode: "transit" }
   ],
   "2026-12-13": [
     { origin: "Asakusa Station Tokyo", destination: "Narita Airport Terminal 2", from: "淺草 → 成田機場", line: "京成 Access 特快，直通都營淺草線", duration: "約 60 分", fare: 1400, mode: "transit" }
@@ -277,7 +276,7 @@ export const flights = [
 export const runningRoutes = [
   {
     id: "imperial-palace",
-    accessLabel: "12/12・搭車前往",
+    accessLabel: "皇居・搭車前往",
     name: "皇居外苑經典環線",
     area: "皇居・東京車站一帶",
     distance: "約 5 km 一圈",
@@ -323,7 +322,7 @@ export const runningRoutes = [
 
 export const initialState = {
   selectedDay: "2026-12-09",
-  itineraryVersion: 8,
+  itineraryVersion: 9,
   activities: [
     { id: "a1", day: "2026-12-09", time: "13:30", title: "CI0100 降落成田", place: "成田機場 NRT", kind: "航班", note: "降落時間；入境審查、領行李與買票／換票另預留 45–90 分鐘，依現場排隊狀況調整。" },
     { id: "a2", day: "2026-12-09", time: "14:30–15:00", title: "入境審查・領行李・買票／換票", place: "成田機場 NRT", kind: "入境", note: "順利時預計在此時段完成；若入境或行李延誤，不要趕車，改搭下一班 Access 特快。" },
@@ -343,19 +342,21 @@ export const initialState = {
     { id: "a15", day: "2026-12-10", time: "12:00", title: "Food Hall 午餐", place: "影城餐飲區", kind: "美食", note: "可試熱／冷奶油啤酒；依當日供應為準。" },
     { id: "a16", day: "2026-12-10", time: "13:00–13:30", title: "影城商店最後採買・離場", place: "東京華納兄弟哈利波特影城", kind: "購物", note: "學院袍、魔杖、冬季限定、奶油啤酒馬克杯；成人票約 ¥6,600–¥7,300，指定日期時段，建議提前 20 分鐘到；遲到 30 分鐘可能無法入場，規則依官方票券公告。", illustration: "shopping" },
     { id: "a17", day: "2026-12-10", time: "13:30", title: "豐島園 → 池袋", place: "西武線經練馬轉乘", kind: "交通", note: "車程約 17 分鐘。" },
+    { id: "a45", day: "2026-12-10", time: "14:00", title: "藍瓶咖啡 池袋店", place: "南池袋公園對面（池袋站步行 3–5 分）", kind: "美食", note: "每日 08:00–20:00；影城行程結束後到池袋喝咖啡休息。" },
+    { id: "a46", day: "2026-12-10", time: "15:00", title: "Tabio（靴下屋）東武池袋店", place: "東武百貨店池袋店 1F（女裝）／5F（男裝）", kind: "購物", note: "池袋站直結，逛完直接搭車回淺草（若改天逛，Day 4 GINZA SIX 4F 亦有分店）。", illustration: "shopping" },
     { id: "a19", day: "2026-12-10", time: "晚上", title: "回淺草吃晚餐・早點休息", place: "池袋 → 淺草", kind: "休息", note: "今天早起，不安排跑步。" },
     { id: "a20", day: "2026-12-11", time: "09:00", title: "飯店出發", place: "淺草 → 外苑", kind: "交通" },
     { id: "a21", day: "2026-12-11", time: "09:30", title: "明治神宮外苑銀杏大道", place: "青山一丁目站步行約 5 分鐘", kind: "散步", note: "約 300 公尺銀杏大道，早上光線較適合拍照；外苑聖誕市集若當日開放可順遊。", illustration: "city" },
-    { id: "a22", day: "2026-12-11", time: "10:00", title: "代代木公園 5 km 輕鬆跑（可選）", place: "代代木公園・Runtrip BASE", kind: "跑步", note: "泥土路；Runtrip BASE 可寄物、淋浴，服務依當日營業與規定。下雨就取消。", illustration: "city" },
     { id: "a23", day: "2026-12-11", time: "11:00", title: "原宿散步", place: "明治神宮 → 竹下通 → 表參道", kind: "散步", note: "表參道點燈時間依現場公告。" },
     { id: "a24", day: "2026-12-11", time: "12:30", title: "東京晴空塔城", place: "東京晴空塔", kind: "景點", note: "晴空塔 5 樓查看東京香蕉寶可夢聯名與晴空塔限定零食；伴手禮主力依購物清單留到 12/12。", illustration: "tower" },
     { id: "a25", day: "2026-12-11", time: "下午", title: "秋葉原 Bic Camera AKIBA", place: "秋葉原", kind: "購物", note: "美容家電與 3C；先存優惠券，確認折扣能否與退稅併用。日本 100V，確認商品標示 100–240V；日本版 Dyson 不建議帶回台灣，重型電鍋可考慮 Amazon JP 寄送；不要在機場買電器。", illustration: "shopping" },
     { id: "a26", day: "2026-12-11", time: "下午", title: "上野阿美橫町補藥妝", place: "上野", kind: "購物", note: "補 KOSE 定妝噴霧、&honey 洗護及藥妝；退稅請帶護照。" },
+    { id: "a47", day: "2026-12-11", time: "下午", title: "Aminovito 補給品採買", place: "上野・SPORTS ZYUEN Benex Shop／アートスポーツ 本店", kind: "購物", note: "皆在御徒町站步行 1–3 分鐘內，與阿美橫町同區順路；SPORTS ZYUEN 營業 10:30–20:00（全年無休）。", illustration: "shopping" },
     { id: "a27", day: "2026-12-11", time: "17:00", title: "澀谷青之洞窟開幕", place: "澀谷・PARCO・109", kind: "活動", note: "預計 17:00–22:00；雨天反光效果佳，穿防水外套。開幕時間及人流依主辦公告。", illustration: "lights" },
     { id: "a28", day: "2026-12-12", time: "07:30", title: "東京大學本鄉校區銀杏", place: "本鄉三丁目站步行約 8 分鐘", kind: "散步", note: "校園銀杏狀況依當日落葉與天氣而異，順路看看，不為銀杏額外繞行。", illustration: "city" },
-    { id: "a29", day: "2026-12-12", time: "08:30", title: "皇居外苑 5 km 逆時針跑（可選）", place: "皇居周邊・ASICS RUN TOKYO MARUNOUCHI", kind: "跑步", note: "依現場跑道規範逆時針；ASICS 可租鞋、寄物、淋浴，服務與費用先確認。雨勢大就取消。" },
     { id: "a30", day: "2026-12-12", time: "10:30", title: "築地場外市場早午餐", place: "都營淺草線至東銀座，再步行", kind: "美食", note: "由淺草搭都營淺草線到東銀座約 15 分鐘，再步行前往。", illustration: "market" },
     { id: "a31", day: "2026-12-12", time: "下午", title: "銀座逛街・聖誕禮盒", place: "銀座三越・GINZA SIX", kind: "購物", note: "購物主力日；可找 Press Butter Sand、Yoku Moku 聖誕包裝。", illustration: "shopping" },
+    { id: "a48", day: "2026-12-12", time: "下午", title: "Polène 包包（GINZA SIX 門市）", place: "GINZA SIX 1F（銀座站 A3 出口步行約 2 分）", kind: "購物", note: "每日 10:30–20:30；就在 GINZA SIX 內，逛街順路且全室內不怕下雨。", illustration: "shopping" },
     { id: "a32", day: "2026-12-12", time: "16:00", title: "丸之內聖誕樹・香檳金燈飾", place: "丸之內", kind: "活動", note: "燈飾範圍與點燈時間以現場公告為準。", illustration: "lights" },
     { id: "a33", day: "2026-12-12", time: "16:15", title: "哈利波特聖誕快閃", place: "新丸之內大樓 3F", kind: "購物", note: "飛天車、活點地圖、時光器、海格生日蛋糕吊飾；滿 ¥7,700 贈托特包，依現場活動規則。", illustration: "castle" },
     { id: "a34", day: "2026-12-12", time: "18:00", title: "東京車站一番街・集中買伴手禮", place: "東京車站", kind: "購物", note: "NewYork Perfect Cheese、Press Butter Sand、東京香蕉寶可夢聯名、N.Y.C. SAND、Yoku Moku；熱門品項售完為止。", illustration: "station" },

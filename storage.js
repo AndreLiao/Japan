@@ -1,5 +1,5 @@
 const STORAGE_KEY = "tokyo-sansaku-state-v1";
-const ITINERARY_RESET_VERSION = 8;
+const ITINERARY_RESET_VERSION = 9;
 
 export function loadState(fallback) {
   const saved = localStorage.getItem(STORAGE_KEY);
