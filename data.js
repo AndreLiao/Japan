@@ -166,6 +166,37 @@ export const backupPlaces = [
         ]
       }
     ]
+  },
+  {
+    name: "Polène 包包",
+    note: "可依表參道或銀座行程選擇門市；南青山店位於巷弄內，建議使用地圖導航。",
+    options: [
+      {
+        name: "Polène 南青山店",
+        address: "東京都港區南青山 5-3-18",
+        facts: [
+          { label: "營業時間", value: "每日 11:00–19:00" },
+          { label: "年末年初", value: "2026/12/31–2027/01/02 公休" }
+        ],
+        access: [
+          "最近車站：東京 Metro 銀座線、半藏門線、千代田線「表參道站」，建議走南青山方向出口；店鋪位於巷弄內，建議搭配地圖導航。",
+          "從澀谷搭銀座線約 2 分鐘至表參道站。",
+          "從銀座搭銀座線約 13 分鐘至表參道站。",
+          "從新宿搭 JR 山手線至原宿站後步行，或轉乘千代田線至表參道站，約 16 分鐘。"
+        ]
+      },
+      {
+        name: "GINZA SIX 門市（銀座）",
+        address: "東京都中央區銀座 6-10-1 GINZA SIX 1F",
+        facts: [
+          { label: "營業時間", value: "商場一般店鋪每日 10:30–20:30" }
+        ],
+        access: [
+          "東京 Metro 銀座線、丸之內線、日比谷線「銀座站」A3 出口步行約 2 分鐘；也可走地下通道直通 B2。",
+          "東京 Metro 日比谷線、都營淺草線「東銀座站」A1 出口步行約 3 分鐘。"
+        ]
+      }
+    ]
   }
 ];
 
@@ -383,6 +414,7 @@ export const initialState = {
     { id: "p5", category: "隨身用品", title: "手機與充電線", checked: false },
     { id: "p6", category: "隨身用品", title: "行動電源", checked: false },
     { id: "p7", category: "隨身用品", title: "交通 IC 卡", checked: false },
+    { id: "p25", category: "隨身用品", title: "御朱印（御朱印帳）", checked: false },
     { id: "p8", category: "隨身用品", title: "常備藥品", checked: false },
     { id: "p9", category: "衣物配件", title: "保暖外套與圍巾", checked: false },
     { id: "p10", category: "衣物配件", title: "好走的鞋", checked: false },
