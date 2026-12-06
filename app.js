@@ -256,7 +256,11 @@ function renderOverview() {
   const checked = state.packing.filter((item) => item.checked).length;
   const percentage = state.packing.length ? Math.round(checked / state.packing.length * 100) : 0;
   $("#packing-progress").textContent = `${percentage}%`;
+  const overviewPackingBar = $("#overview-packing-bar");
+  if (overviewPackingBar) overviewPackingBar.style.width = `${percentage}%`;
   $("#check-ring-label").textContent = `${percentage}%`;
+  const checkRing = $("#check-ring");
+  if (checkRing) checkRing.style.setProperty("--ring-pct", `${percentage}%`);
   $("#check-summary-title").textContent = percentage === 100 ? "全部準備好了" : checked ? `已完成 ${checked} 項` : "準備中";
   $("#check-summary-copy").textContent = state.packing.length ? `還有 ${state.packing.length - checked} 項待確認。` : "新增第一項行李物品。";
 

@@ -3,9 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f7f4">
+    <meta name="theme-color" content="#f5f3ee">
     <meta name="description" content="東京旅行規劃儀表板：行程、預算與行李清單，離線也能使用。">
     <title>東京散策 | 旅行儀表板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
@@ -24,15 +27,30 @@
         </div>
         <nav class="main-nav">
           <span class="nav-caption">行程管理</span>
-          <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span>旅程總覽</button>
-          <button class="nav-link" data-view="itinerary"><span class="nav-icon">▤</span>每日行程</button>
-          <button class="nav-link" data-view="running"><span class="nav-icon">↗</span>跑步路線</button>
-          <button class="nav-link" data-view="expenses"><span class="nav-icon">￥</span>旅費記帳</button>
-          <button class="nav-link" data-view="checklist"><span class="nav-icon">✓</span>行李清單</button>
+          <button class="nav-link active" data-view="overview">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6.5h5V21"/></svg></span>
+            <span class="nav-text">旅程總覽</span>
+          </button>
+          <button class="nav-link" data-view="itinerary">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h4M8 17.5h.01M12 17.5h3"/></svg></span>
+            <span class="nav-text">每日行程</span>
+          </button>
+          <button class="nav-link" data-view="running">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span>
+            <span class="nav-text">跑步路線</span>
+          </button>
+          <button class="nav-link" data-view="expenses">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5V21"/><path d="m6 3 6 7 6-7"/><path d="M6 15h12"/><path d="M6 11h12"/></svg></span>
+            <span class="nav-text">旅費記帳</span>
+          </button>
+          <button class="nav-link" data-view="checklist">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg></span>
+            <span class="nav-text">行李清單</span>
+          </button>
         </nav>
         <div class="sidebar-bottom">
           <div class="offline-card">
-            <span class="offline-icon" aria-hidden="true">↯</span>
+            <span class="offline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
             <div><strong>離線也能使用</strong><small>行程已儲存在此裝置</small></div>
           </div>
           <button class="install-button" id="install-button" hidden>安裝旅行 PWA <span>↓</span></button>
@@ -114,20 +132,20 @@
           </article>
 
           <div class="stats-grid">
-            <article class="stat-card">
-              <div class="stat-heading"><span>旅程倒數</span><span class="stat-icon mint">◷</span></div>
+            <article class="stat-card countdown-stat">
+              <div class="stat-heading"><span>旅程倒數</span><span class="stat-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
               <strong>4 <small>天後出發</small></strong>
-              <div class="progress-track"><span style="width: 20%"></span></div>
+              <div class="progress-track"><span id="overview-packing-bar" style="width: 0%"></span></div>
               <p>準備進度 <b id="packing-progress">0%</b></p>
             </article>
             <article class="stat-card budget-stat">
-              <div class="stat-heading"><span>旅費概況</span><span class="stat-icon peach">￥</span></div>
+              <div class="stat-heading"><span>旅費概況</span><span class="stat-icon peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5V21"/><path d="m6 3 6 7 6-7"/><path d="M6 15h12"/><path d="M6 11h12"/></svg></span></div>
               <strong id="budget-spent">¥0</strong>
               <div class="budget-row"><span>預算 ¥80,000</span><b id="budget-percent">0%</b></div>
               <div class="progress-track peach-track"><span id="budget-progress" style="width: 0%"></span></div>
             </article>
             <article class="stat-card weather-stat">
-              <div class="stat-heading"><span>12月的東京</span><span class="stat-icon blue">☼</span></div>
+              <div class="stat-heading"><span>12月的東京</span><span class="stat-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></div>
               <strong id="weather-summary">載入天氣中…</strong>
               <p class="weather-note" id="weather-note">查詢 12/9–12/13 每日預報</p>
             </article>
@@ -161,12 +179,12 @@
             </article>
             <article class="check-card">
               <div class="card-title-row"><div><span class="eyebrow">BEFORE YOU GO</span><h3>出發準備</h3></div><button class="icon-button" data-view-link="checklist" aria-label="查看全部清單">↗</button></div>
-              <div class="check-summary"><div class="check-ring"><span id="check-ring-label">0%</span></div><div><strong id="check-summary-title">準備中</strong><p id="check-summary-copy">勾選物品，整理你的行李。</p></div></div>
+              <div class="check-summary"><div class="check-ring" id="check-ring"><span id="check-ring-label">0%</span></div><div><strong id="check-summary-title">準備中</strong><p id="check-summary-copy">勾選物品，整理你的行李。</p></div></div>
               <button class="text-button checklist-link" data-view-link="checklist">整理行李清單 <span>→</span></button>
             </article>
             <article class="stay-card">
               <span class="eyebrow">YOUR STAY</span>
-              <div class="stay-card-title"><span class="stat-icon mint">⌂</span><h3 id="stay-name"></h3></div>
+              <div class="stay-card-title"><span class="stat-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg></span><h3 id="stay-name"></h3></div>
               <p id="stay-address"></p>
               <ul class="stay-directions" id="stay-directions" aria-label="飯店交通指南"></ul>
               <a class="text-button" id="stay-map-link" target="_blank" rel="noopener noreferrer">開啟 Google 地圖 <span>↗</span></a>
@@ -195,7 +213,7 @@
           </div>
           <div class="day-info-grid">
             <section class="day-info-card transport-card" aria-labelledby="daily-transport-title">
-              <div class="day-info-heading"><div><p class="eyebrow">GETTING AROUND</p><h2 id="daily-transport-title">今日交通</h2></div><span class="stat-icon mint" aria-hidden="true">↗</span></div>
+              <div class="day-info-heading"><div><p class="eyebrow">GETTING AROUND</p><h2 id="daily-transport-title">今日交通</h2></div><span class="stat-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 18-2 3m10-3 2 3"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/></svg></span></div>
               <div id="daily-transport-list" class="transport-leg-list"></div>
               <p class="transport-disclaimer">成人 IC 票價與車程為概算；班次及實際路線請出發前查看即時地圖。</p>
             </section>
@@ -211,7 +229,7 @@
           <div class="page-heading">
             <div><p class="eyebrow">RUN IN TOKYO</p><h1 id="running-title">跑步路線</h1><p class="welcome-copy">從淺草住宿附近出發，依當天狀況選一條舒服的路線。</p></div>
           </div>
-          <div class="running-intro"><span class="stat-icon mint">↗</span><p>每條路線皆附完整 GPX 軌跡與地圖；依距離、天氣及體力挑選，出發前確認路況與沿途動線。</p></div>
+          <div class="running-intro"><span class="stat-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><p>每條路線皆附完整 GPX 軌跡與地圖；依距離、天氣及體力挑選，出發前確認路況與沿途動線。</p></div>
           <div class="running-route-grid" id="running-route-list"></div>
           <aside class="running-safety"><span class="eyebrow">RUN SAFE</span><strong>跑得舒服，也要注意安全</strong><p>留意路口、自行車與河岸人流；夜跑選明亮路段，並依天氣補水、適時折返。</p></aside>
         </section>
