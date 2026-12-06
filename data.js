@@ -323,7 +323,7 @@ export const runningRoutes = [
 
 export const initialState = {
   selectedDay: "2026-12-09",
-  itineraryVersion: 7,
+  itineraryVersion: 8,
   activities: [
     { id: "a1", day: "2026-12-09", time: "13:30", title: "CI0100 降落成田", place: "成田機場 NRT", kind: "航班", note: "降落時間；入境審查、領行李與買票／換票另預留 45–90 分鐘，依現場排隊狀況調整。" },
     { id: "a2", day: "2026-12-09", time: "14:30–15:00", title: "入境審查・領行李・買票／換票", place: "成田機場 NRT", kind: "入境", note: "順利時預計在此時段完成；若入境或行李延誤，不要趕車，改搭下一班 Access 特快。" },
@@ -332,7 +332,7 @@ export const initialState = {
     { id: "a4", day: "2026-12-09", time: "17:00", title: "淺草寺 → 仲見世通 → 奧淺草", place: "飯店周邊", kind: "散步", note: "Check-in 後再出發；傍晚可拍雷門。仲見世先逛不買，記下 12/13 想買的品項。", illustration: "temple" },
     { id: "a5", day: "2026-12-09", time: "晚上", title: "唐吉訶德淺草店・先買藥妝", place: "飯店步行約 5 分鐘", kind: "購物", note: "購買 EVE、合利他命、痠痛貼布、面膜；第一天不買伴手禮。" },
     { id: "a6", day: "2026-12-09", time: "20:30", title: "OMO Base 夜景・宵夜", place: "OMO3 淺草 13 樓", kind: "休息", note: "免費落語之夜、江戶屋台導覽依飯店當晚公告與場次參加。" },
-    { id: "a7", day: "2026-12-10", time: "07:00", title: "起床・13 樓早餐", place: "OMO3 淺草", kind: "早餐" },
+    { id: "a7", day: "2026-12-10", time: "07:00", title: "起床・外出買早餐", place: "淺草周邊／沿途超商或店家", kind: "早餐", note: "不在飯店 13 樓吃早餐，改在外面買東西吃。" },
     { id: "a8", day: "2026-12-10", time: "07:35", title: "淺草出發前往豐島園", place: "淺草 → 上野 → 新宿 → 豐島園", kind: "交通", note: "銀座線到上野，轉 JR 山手線至新宿，再轉都營大江戶線；約 50–55 分鐘。" },
     { id: "a9", day: "2026-12-10", time: "08:30", title: "抵達豐島園站・影城入口拍照", place: "車站步行約 2 分鐘", kind: "交通", note: "比開門時間提早約 30 分鐘到場，確認入口與票券。" },
     { id: "a10", day: "2026-12-10", time: "09:00", title: "大禮堂・Magical Winter", place: "東京華納兄弟哈利波特影城", kind: "景點", note: "先看巨大聖誕樹與約 400 顆漂浮蠟燭，早到較有機會拍到空景；佈置依當期展示為準。", illustration: "castle" },
@@ -343,7 +343,6 @@ export const initialState = {
     { id: "a15", day: "2026-12-10", time: "12:00", title: "Food Hall 午餐", place: "影城餐飲區", kind: "美食", note: "可試熱／冷奶油啤酒；依當日供應為準。" },
     { id: "a16", day: "2026-12-10", time: "13:00–13:30", title: "影城商店最後採買・離場", place: "東京華納兄弟哈利波特影城", kind: "購物", note: "學院袍、魔杖、冬季限定、奶油啤酒馬克杯；成人票約 ¥6,600–¥7,300，指定日期時段，建議提前 20 分鐘到；遲到 30 分鐘可能無法入場，規則依官方票券公告。", illustration: "shopping" },
     { id: "a17", day: "2026-12-10", time: "13:30", title: "豐島園 → 池袋", place: "西武線經練馬轉乘", kind: "交通", note: "車程約 17 分鐘。" },
-    { id: "a18", day: "2026-12-10", time: "下午", title: "Sunshine City・Pokémon Center／Animate", place: "池袋 Sunshine City", kind: "購物", note: "順路逛即可，不用特別跑其他區。", illustration: "shopping" },
     { id: "a19", day: "2026-12-10", time: "晚上", title: "回淺草吃晚餐・早點休息", place: "池袋 → 淺草", kind: "休息", note: "今天早起，不安排跑步。" },
     { id: "a20", day: "2026-12-11", time: "09:00", title: "飯店出發", place: "淺草 → 外苑", kind: "交通" },
     { id: "a21", day: "2026-12-11", time: "09:30", title: "明治神宮外苑銀杏大道", place: "青山一丁目站步行約 5 分鐘", kind: "散步", note: "約 300 公尺銀杏大道，早上光線較適合拍照；外苑聖誕市集若當日開放可順遊。", illustration: "city" },
@@ -361,7 +360,6 @@ export const initialState = {
     { id: "a33", day: "2026-12-12", time: "16:15", title: "哈利波特聖誕快閃", place: "新丸之內大樓 3F", kind: "購物", note: "飛天車、活點地圖、時光器、海格生日蛋糕吊飾；滿 ¥7,700 贈托特包，依現場活動規則。", illustration: "castle" },
     { id: "a34", day: "2026-12-12", time: "18:00", title: "東京車站一番街・集中買伴手禮", place: "東京車站", kind: "購物", note: "NewYork Perfect Cheese、Press Butter Sand、東京香蕉寶可夢聯名、N.Y.C. SAND、Yoku Moku；熱門品項售完為止。", illustration: "station" },
     { id: "a35", day: "2026-12-12", time: "18:30", title: "六本木櫸坂・東京中城點燈", place: "六本木櫸坂・東京鐵塔・東京中城", kind: "活動", note: "看櫸坂燈海與東京鐵塔，再看東京中城泡泡燈光秀；泡泡燈光秀資訊及 12/20 結束日期請以主辦公告為準。若雨勢轉小可多留 30 分鐘。", illustration: "lights" },
-    { id: "a36", day: "2026-12-12", time: "晚上", title: "大雨時搭計程車回淺草", place: "六本木 → OMO3 淺草", kind: "交通", note: "車程約 25 分鐘，依路況與跳表計價。" },
     { id: "a37", day: "2026-12-13", time: "07:30", title: "隅田川 3–5 km 輕鬆跑（可選）", place: "櫻橋 ↔ 吾妻橋", kind: "跑步", note: "飯店步行約 1 分鐘到河濱；無雨再跑。若維持 09:00 起床，請跳過此跑步以免壓縮退房與採買。" },
     { id: "a38", day: "2026-12-13", time: "09:00", title: "最後一次飯店早餐・晨景", place: "OMO3 淺草 13 樓", kind: "早餐", note: "欣賞淺草寺與晴空塔晨景；若要跑步需提前起床。" },
       { id: "a39", day: "2026-12-13", time: "09:30–09:45", title: "仲見世通最後採買", place: "仲見世通・淺草周邊", kind: "購物", note: "快速購買已選定的淺草限定燒或小店商品；09:45 回飯店取行李、退房。", illustration: "temple" },
@@ -380,8 +378,6 @@ export const initialState = {
     { id: "s6", day: "2026-12-10", store: "東京華納兄弟哈利波特影城", title: "魔杖", checked: false },
     { id: "s7", day: "2026-12-10", store: "東京華納兄弟哈利波特影城", title: "冬季限定商品", checked: false },
     { id: "s8", day: "2026-12-10", store: "東京華納兄弟哈利波特影城", title: "奶油啤酒馬克杯", checked: false },
-    { id: "s9", day: "2026-12-10", store: "池袋 Sunshine City", title: "Pokémon Center", checked: false },
-    { id: "s10", day: "2026-12-10", store: "池袋 Sunshine City", title: "Animate", checked: false },
     { id: "s12", day: "2026-12-11", store: "東京晴空塔城", title: "晴空塔限定零食", checked: false },
     { id: "s13", day: "2026-12-11", store: "秋葉原 Bic Camera AKIBA", title: "Panasonic 美容儀（確認 100–240V）", checked: false },
     { id: "s14", day: "2026-12-11", store: "秋葉原 Bic Camera AKIBA", title: "SALONIA 吹風機／直髮夾（確認電壓）", checked: false },
@@ -411,6 +407,7 @@ export const initialState = {
     { id: "p2", category: "重要文件", title: "機票與住宿確認資料", checked: false },
     { id: "p3", category: "重要文件", title: "旅遊保險資料", checked: false },
     { id: "p4", category: "重要文件", title: "信用卡與少量日圓現金", checked: false },
+    { id: "p28", category: "重要文件", title: "Visit Japan Web 申請", checked: false },
     { id: "p5", category: "隨身用品", title: "手機與充電線", checked: false },
     { id: "p6", category: "隨身用品", title: "行動電源", checked: false },
     { id: "p7", category: "隨身用品", title: "交通 IC 卡", checked: false },
@@ -431,6 +428,8 @@ export const initialState = {
     { id: "p14", category: "跑步用品", title: "已穿合腳的跑鞋", checked: false },
     { id: "p15", category: "跑步用品", title: "運動襪", checked: false },
     { id: "p16", category: "跑步用品", title: "輕便防風外套與手套（清晨保暖）", checked: false },
+    { id: "p26", category: "跑步用品", title: "脖圍", checked: false },
+    { id: "p27", category: "跑步用品", title: "一般帽子與毛帽", checked: false },
     { id: "p17", category: "跑步用品", title: "手機腰包、運動毛巾與替換衣物", checked: false }
   ]
 };
