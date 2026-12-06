@@ -1,14 +1,78 @@
 export const tripDays = [
-  { id: "2026-12-09", short: "09", weekday: "週三", english: "WEDNESDAY", title: "淺草・抵達日", noteTitle: "先休息，不扛伴手禮", note: "仲見世先逛、記下想買的店，12/13 再採買。晚上可看 OMO Base 當日公告，確認落語或江戶屋台導覽場次；今天不安排跑步。" },
-  { id: "2026-12-10", short: "10", weekday: "週四", english: "THURSDAY", title: "哈利波特影城・池袋", noteTitle: "指定時段門票", note: "成人票約 ¥6,600–¥7,300；提前確認官方日期與時段，建議提早 20 分鐘到。遲到可能無法入場，規則以票券公告為準。影城全室內；早起日不跑步。" },
-  { id: "2026-12-11", short: "11", weekday: "週五", english: "FRIDAY", title: "銀杏・原宿・晴空塔・澀谷", noteTitle: "電器先核對電壓", note: "外苑銀杏與原宿順遊；代代木公園 5 km 跑步遇雨取消。日本 100V，購買前確認標示 100–240V；日本版 Dyson 不適合直接帶回台灣，重型電鍋可考慮日本 Amazon 寄送。" },
-  { id: "2026-12-12", short: "12", weekday: "週六", english: "SATURDAY", title: "東大銀杏・皇居・點燈馬拉松", noteTitle: "冷雨日・購物主力", note: "依序走東大、皇居、築地、銀座、丸之內、東京車站、六本木。皇居跑步逆時針；大雨時取消戶外跑步，晚上可搭計程車回淺草。若雨勢轉小，六本木可多留 30 分鐘；活動時間以現場公告為準。" },
-  { id: "2026-12-13", short: "13", weekday: "週日", english: "SUNDAY", title: "淺草・回程", noteTitle: "採買與機場留緩衝", note: "隅田川 3–5 km 輕鬆跑只在無雨且提早起床時安排；若維持 09:00 起床就跳過跑步，避免壓縮仲見世採買與 11:30 出發。Access 特快班次請當天確認。" }
+  {
+    id: "2026-12-09", short: "09", weekday: "週三", english: "WEDNESDAY", title: "淺草・抵達日",
+    noteTitle: "入境預留彈性",
+    note: "13:30 降落後，入境審查、領行李與買票／換票可能需 45–90 分鐘；順利時預計 15:00–15:30 搭 Access 特快，約 16:30 到飯店。若排隊或班次延誤，就搭下一班。仲見世先逛、記下想買的店，12/13 再採買；今天不安排跑步。",
+    rainPlan: {
+      note: "照原定入境與搭車緩衝，不要為了追行程趕車；抵達飯店先換乾衣服。雨勢大就取消戶外夜拍，改去室內展望台。",
+      activities: [
+        { time: "17:00–18:30", title: "新仲見世商店街室內散策", place: "淺草", note: "有屋頂，可逛店、吃炸物與先看伴手禮。" },
+        { time: "18:30–19:30", title: "淺草寺夜間點燈・快速拍照", place: "淺草寺／雷門", note: "僅在雨勢不大時短暫停留；大雨改去淺草文化觀光中心 8F 展望台，出發前確認開放時間。" },
+        { time: "19:30", title: "飯店附近晚餐・早點休息", place: "星野 OMO3 淺草周邊", note: "回住宿附近用餐，避免雨天長時間戶外步行。" }
+      ]
+    }
+  },
+  {
+    id: "2026-12-10", short: "10", weekday: "週四", english: "THURSDAY", title: "哈利波特影城・池袋",
+    noteTitle: "指定時段門票",
+    note: "成人票約 ¥6,600–¥7,300；提前確認官方日期與時段，建議提早 20 分鐘到。遲到可能無法入場，規則以票券公告為準。影城全室內；早起日不跑步。",
+    rainPlan: {
+      note: "原行程已有哈利波特影城指定時段，且影城全室內，優先保留已購門票；以下上野方案只適用於影城尚未訂票或已取消的情況，不要和影城行程硬塞在同一天。",
+      activities: [
+        { time: "09:30–12:30", title: "東京國立博物館・本館＋平成館", place: "上野公園", note: "週四開館、週一休館；特展是否需預約、當日開館資訊請先查官方公告。" },
+        { time: "12:30–13:30", title: "博物館內用餐", place: "東京國立博物館", note: "依館內餐飲營業狀況安排，避免雨天外出找餐廳。" },
+        { time: "13:30–16:00", title: "上野站・阿美橫町有遮棚路段", place: "上野", note: "挑有遮棚店家採買藥妝、零食；路段仍可能有淋雨空隙。" },
+        { time: "16:00–18:00", title: "上野站周邊百貨補買保暖用品", place: "上野", note: "室內購物；晚餐後回淺草休息。" }
+      ]
+    }
+  },
+  {
+    id: "2026-12-11", short: "11", weekday: "週五", english: "FRIDAY", title: "銀杏・原宿・晴空塔・澀谷",
+    noteTitle: "電器先核對電壓",
+    note: "外苑銀杏與原宿順遊；代代木公園 5 km 跑步遇雨取消。日本 100V，購買前確認標示 100–240V；日本版 Dyson 不適合直接帶回台灣，重型電鍋可考慮日本 Amazon 寄送。",
+    rainPlan: {
+      note: "此豐洲方案會取代原本戶外散步與部分購物行程；teamLab Planets 必須先預約指定時段，確認有票並決定改行程後再採用。",
+      activities: [
+        { time: "10:00–12:30", title: "teamLab Planets TOKYO", place: "豐洲", note: "先預約入場時段；赤腳涉水，穿可捲至膝蓋的褲子，裙裝較不方便。" },
+        { time: "12:30–14:00", title: "豐洲市場／千客萬來午餐", place: "豐洲", note: "依當日營業與人潮選擇餐廳，移動時仍備好雨具。" },
+        { time: "14:00–16:30", title: "豐洲萬葉俱樂部泡湯", place: "豐洲", note: "確認入場規則與毛巾供應；準備換洗衣物與乾襪子。" },
+        { time: "17:00", title: "回淺草休息・附近晚餐", place: "淺草／晴空塔一帶擇一", note: "雨天不再加排遠距離戶外景點；濕鞋後換乾襪。" }
+      ]
+    }
+  },
+  {
+    id: "2026-12-12", short: "12", weekday: "週六", english: "SATURDAY", title: "東大銀杏・皇居・點燈馬拉松",
+    noteTitle: "冷雨日・購物主力",
+    note: "依序走東大、皇居、築地、銀座、丸之內、東京車站、六本木。皇居跑步逆時針；大雨時取消戶外跑步，晚上可搭計程車回淺草。若雨勢轉小，六本木可多留 30 分鐘；活動時間以現場公告為準。",
+    rainPlan: {
+      note: "週六人潮較多，晴空塔與室內景點提早入場；展望台能見度差時，可取消上塔，把時間留給 Solamachi、水族館或天文館。門票與營業時間依官方公告確認。",
+      activities: [
+        { time: "10:00–12:00", title: "晴空塔 350m 展望台・345m 郵局（視能見度決定）", place: "東京晴空塔", note: "可上 350m 展望台、到 345m 郵局寄明信片；下雨雲霧可能遮擋視野，能見度不佳就改逛塔下設施，不必勉強買票上塔。" },
+        { time: "12:00–15:30", title: "東京 Solamachi 逛街・午餐", place: "東京晴空塔城", note: "全程以室內商場為主，可安排用餐與購物。" },
+        { time: "15:30–17:30", title: "墨田水族館／KONICA MINOLTA 天文館", place: "東京晴空塔城", note: "可擇一或安排兩者；留意各場次、票券與最後入場時間，週六建議預先確認。" },
+        { time: "18:00", title: "Solamachi 晚餐・看晴空塔點燈", place: "東京晴空塔城", note: "依天氣與體力決定是否外出看燈，之後搭地鐵回淺草。" }
+      ]
+    }
+  },
+  {
+    id: "2026-12-13", short: "13", weekday: "週日", english: "SUNDAY", title: "淺草・回程",
+    noteTitle: "10:00 從飯店出發去成田",
+    note: "建議 10:00 從飯店出發，預計 11:00–11:30 抵達成田第 2 航廈，確保 12:00 前到機場，並保留班距及交通緩衝。09:30–09:45 快速完成仲見世最後採買，09:45 回飯店取行李、退房；10:00 搭 Access 特快。隅田川跑步只在提早起床且不壓縮退房時安排。",
+    rainPlan: {
+      note: "保留 10:00 從 OMO3 出發、目標 12:00 前抵達成田 T2。12:00 才從東京站出發，無法符合 12:00 前到機場的目標；東京站地下街伴手禮已安排在 12/12，當天不建議再繞去東京站。",
+      activities: [
+        { time: "09:00", title: "早餐・整理退房", place: "星野 OMO3 淺草", note: "雨天取消晨跑，提早確認隨身物品與行李。" },
+        { time: "09:45", title: "取行李・退房", place: "星野 OMO3 淺草", note: "若下雨，縮短仲見世採買，避免延誤出發。" },
+        { time: "10:00", title: "搭 Access 特快前往成田 T2", place: "淺草站 → 成田機場", note: "預留班距；目標 11:00–11:30 抵達，12:00 前進入機場。" },
+        { time: "抵達後", title: "機場室內用餐・報到託運", place: "成田機場第 2 航廈", note: "留在機場辦理報到、退稅及登機準備，14:35 搭乘 CI0101。" }
+      ]
+    }
+  }
 ];
 
 export const dailyTransport = {
   "2026-12-09": [
-    { origin: "Narita Airport Terminal 1", destination: "Asakusa Station Tokyo", from: "成田機場 → 淺草", line: "京成 Access 特快，直通都營淺草線", duration: "約 60 分", fare: 1400, mode: "transit" }
+    { origin: "Narita Airport Terminal 2", destination: "Asakusa Station Tokyo", from: "成田機場 → 淺草", line: "京成 Access 特快，直通都營淺草線", duration: "約 60 分", fare: 1400, mode: "transit" }
   ],
   "2026-12-10": [
     { origin: "Asakusa Station Tokyo", destination: "Toshimaen Station Tokyo", from: "淺草 → 豐島園", line: "銀座線到上野，轉 JR 山手線至新宿，再轉都營大江戶線", duration: "約 50–55 分", fare: 650, mode: "transit" },
@@ -33,7 +97,7 @@ export const dailyTransport = {
     { origin: "Roppongi Hills Tokyo", destination: "OMO3 Asakusa Tokyo", from: "六本木 → 淺草", line: "大雨時建議搭計程車", duration: "約 25 分", fare: "依跳表", mode: "driving" }
   ],
   "2026-12-13": [
-    { origin: "Asakusa Station Tokyo", destination: "Narita Airport Terminal 1", from: "淺草 → 成田機場", line: "京成 Access 特快，直通都營淺草線", duration: "約 60 分", fare: 1400, mode: "transit" }
+    { origin: "Asakusa Station Tokyo", destination: "Narita Airport Terminal 2", from: "淺草 → 成田機場", line: "京成 Access 特快，直通都營淺草線", duration: "約 60 分", fare: 1400, mode: "transit" }
   ]
 };
 
@@ -59,8 +123,25 @@ export const lodging = {
 };
 
 export const flights = [
-  { direction: "去程", flightNumber: "CI0100", date: "12月09日・週三", departureTime: "09:30", departureAirport: "TPE", arrivalTime: "13:30", arrivalAirport: "NRT" },
-  { direction: "回程", flightNumber: "CI0101", date: "12月13日・週日", departureTime: "14:35", departureAirport: "NRT", arrivalTime: "17:45", arrivalAirport: "TPE" }
+  { direction: "去程", flightNumber: "CI0100", date: "12月09日・週三", departureTime: "09:30", departureAirport: "TPE", arrivalTime: "13:30", arrivalAirport: "NRT", naritaTerminal: "第 2 航廈（T2）", terminalInfoUrl: "https://www.narita-airport.jp/en/flight/airline-search/cal/" },
+  {
+    direction: "回程",
+    flightNumber: "CI0101",
+    date: "12月13日・週日",
+    departureTime: "14:35",
+    departureAirport: "NRT",
+    arrivalTime: "17:45",
+    arrivalAirport: "TPE",
+    naritaTerminal: "第 2 航廈（T2）",
+    airportArriveBy: "12:00 前",
+    checkInDeadline: "13:35 前（起飛前 60 分）",
+    gateArrivalBy: "13:55 前（起飛前 40 分）",
+    baggageAllowance: "經濟艙短程線：特惠／基本 1 件 × 23 kg；標準／靈活 2 件 × 23 kg。其他艙等或票面另有標示時，以電子機票免費額度為準。",
+    terminalInfoUrl: "https://www.narita-airport.jp/en/flight/airline-search/cal/",
+    checkInInfoUrl: "https://www.china-airlines.com/tw/zh/prepare-for-the-fly/information/check-in/online-check-in.html",
+    boardingInfoUrl: "https://www.china-airlines.com/tw/zh/prepare-for-the-fly/information/boarding-requirements/boarding-and-transfer.html",
+    baggageInfoUrl: "https://www.china-airlines.com/tw/zh/itinerary-booking/ticket-information/fare-family/economy-class.html"
+  }
 ];
 
 export const runningRoutes = [
@@ -112,12 +193,13 @@ export const runningRoutes = [
 
 export const initialState = {
   selectedDay: "2026-12-09",
-  itineraryVersion: 4,
+  itineraryVersion: 7,
   activities: [
-    { id: "a1", day: "2026-12-09", time: "13:30", title: "抵達成田機場・入境", place: "成田機場 NRT", kind: "航班", note: "搭乘 CI0100；入境與領行李預留約 40–60 分鐘。" },
-    { id: "a2", day: "2026-12-09", time: "14:30", title: "Access 特快前往淺草", place: "成田機場 → 淺草站", kind: "交通", note: "直通都營淺草線，車程約 60 分鐘；先確認班次與乘車月台。", illustration: "plane" },
-    { id: "a3", day: "2026-12-09", time: "15:30–16:00", title: "OMO3 Check-in・放行李", place: "星野 OMO3 淺草", kind: "住宿" },
-    { id: "a4", day: "2026-12-09", time: "16:30", title: "淺草寺 → 仲見世通 → 奧淺草", place: "飯店周邊", kind: "散步", note: "傍晚光線適合拍雷門；仲見世先逛不買，記下 12/13 想買的品項。", illustration: "temple" },
+    { id: "a1", day: "2026-12-09", time: "13:30", title: "CI0100 降落成田", place: "成田機場 NRT", kind: "航班", note: "降落時間；入境審查、領行李與買票／換票另預留 45–90 分鐘，依現場排隊狀況調整。" },
+    { id: "a2", day: "2026-12-09", time: "14:30–15:00", title: "入境審查・領行李・買票／換票", place: "成田機場 NRT", kind: "入境", note: "順利時預計在此時段完成；若入境或行李延誤，不要趕車，改搭下一班 Access 特快。" },
+    { id: "a3", day: "2026-12-09", time: "15:00–15:30", title: "搭乘 Access 特快前往淺草", place: "成田機場 → 淺草站", kind: "交通", note: "預留買票與等車彈性；直通都營淺草線，車程約 60 分鐘，班次及實際到站時間出發前確認。", illustration: "plane" },
+    { id: "a42", day: "2026-12-09", time: "16:30 左右", title: "抵達 OMO3・Check-in 放行李", place: "星野 OMO3 淺草", kind: "住宿", note: "依搭到的 Access 特快班次與交通狀況調整抵達時間。" },
+    { id: "a4", day: "2026-12-09", time: "17:00", title: "淺草寺 → 仲見世通 → 奧淺草", place: "飯店周邊", kind: "散步", note: "Check-in 後再出發；傍晚可拍雷門。仲見世先逛不買，記下 12/13 想買的品項。", illustration: "temple" },
     { id: "a5", day: "2026-12-09", time: "晚上", title: "唐吉訶德淺草店・先買藥妝", place: "飯店步行約 5 分鐘", kind: "購物", note: "購買 EVE、合利他命、痠痛貼布、面膜；第一天不買伴手禮。" },
     { id: "a6", day: "2026-12-09", time: "20:30", title: "OMO Base 夜景・宵夜", place: "OMO3 淺草 13 樓", kind: "休息", note: "免費落語之夜、江戶屋台導覽依飯店當晚公告與場次參加。" },
     { id: "a7", day: "2026-12-10", time: "07:00", title: "起床・13 樓早餐", place: "OMO3 淺草", kind: "早餐" },
@@ -152,9 +234,11 @@ export const initialState = {
     { id: "a36", day: "2026-12-12", time: "晚上", title: "大雨時搭計程車回淺草", place: "六本木 → OMO3 淺草", kind: "交通", note: "車程約 25 分鐘，依路況與跳表計價。" },
     { id: "a37", day: "2026-12-13", time: "07:30", title: "隅田川 3–5 km 輕鬆跑（可選）", place: "櫻橋 ↔ 吾妻橋", kind: "跑步", note: "飯店步行約 1 分鐘到河濱；無雨再跑。若維持 09:00 起床，請跳過此跑步以免壓縮退房與採買。" },
     { id: "a38", day: "2026-12-13", time: "09:00", title: "最後一次飯店早餐・晨景", place: "OMO3 淺草 13 樓", kind: "早餐", note: "欣賞淺草寺與晴空塔晨景；若要跑步需提前起床。" },
-    { id: "a39", day: "2026-12-13", time: "09:30–11:00", title: "仲見世通最後採買", place: "仲見世通・淺草周邊", kind: "購物", note: "買淺草限定燒與前幾天記下的小店；11:00 回飯店拿行李。", illustration: "temple" },
-    { id: "a40", day: "2026-12-13", time: "11:30", title: "Access 特快前往成田", place: "淺草站 → 成田機場 NRT", kind: "交通", note: "車程約 60 分鐘，約 12:30 抵達；實際班次與車程出發前確認。" },
-    { id: "a41", day: "2026-12-13", time: "14:35", title: "CI0101 成田起飛", place: "NRT → TPE", kind: "航班", note: "預計 17:45 抵達桃園機場。" }
+      { id: "a39", day: "2026-12-13", time: "09:30–09:45", title: "仲見世通最後採買", place: "仲見世通・淺草周邊", kind: "購物", note: "快速購買已選定的淺草限定燒或小店商品；09:45 回飯店取行李、退房。", illustration: "temple" },
+      { id: "a43", day: "2026-12-13", time: "09:45", title: "回飯店取行李・退房", place: "星野 OMO3 淺草", kind: "住宿", note: "最後確認房間與行李，再前往淺草站。" },
+      { id: "a40", day: "2026-12-13", time: "10:00", title: "從飯店出發搭 Access 特快去成田", place: "OMO3 淺草 → 淺草站 → 成田機場", kind: "交通", note: "步行至淺草站後搭乘京成 Access 特快，車程約 60 分鐘；預計 11:00–11:30 抵達成田第 2 航廈，確保 12:00 前到機場並保留交通緩衝。" },
+      { id: "a44", day: "2026-12-13", time: "11:00–11:30", title: "抵達成田第 2 航廈・報到託運", place: "成田機場 T2", kind: "機場", note: "目標 12:00 前抵達，距離 14:35 起飛至少約 2 小時 35 分；確認報到櫃檯與登機門資訊。" },
+    { id: "a41", day: "2026-12-13", time: "14:35", title: "CI0101 成田起飛", place: "NRT T2 → TPE", kind: "航班", note: "華航網路報到最晚於起飛前 60 分鐘截止；至少於起飛前 40 分鐘抵達登機門。實際櫃檯截止及登機門關閉時間依登機證與現場公告，預計 17:45 抵達桃園機場。" }
   ],
   expenses: [],
   shopping: [
@@ -204,7 +288,14 @@ export const initialState = {
     { id: "p9", category: "衣物配件", title: "保暖外套與圍巾", checked: false },
     { id: "p10", category: "衣物配件", title: "好走的鞋", checked: false },
     { id: "p11", category: "衣物配件", title: "襪子與換洗衣物", checked: false },
-    { id: "p12", category: "衣物配件", title: "折疊傘", checked: false },
+    { id: "p12", category: "衣物配件", title: "摺疊傘 1 支（若未自備，第一天到成田先買；超商有售）", checked: false },
+    { id: "p18", category: "衣物配件", title: "輕便雨衣 1 件", checked: false },
+    { id: "p19", category: "衣物配件", title: "防水鞋或防水噴霧（二選一，淺草雨天地面濕滑）", checked: false },
+    { id: "p20", category: "衣物配件", title: "發熱衣（12/10–12/12 濕冷日，體感約 5–7°C）", checked: false },
+    { id: "p21", category: "衣物配件", title: "手套 1 副（12/10–12/12 濕冷日，體感約 5–7°C）", checked: false },
+    { id: "p22", category: "衣物配件", title: "額外襪子 2 雙（雨天替換）", checked: false },
+    { id: "p23", category: "隨身用品", title: "夾鏈袋 1 個（收濕口罩／票券）", checked: false },
+    { id: "p24", category: "其他", title: "大塑膠袋 1 個（隔開濕衣服與濕傘）", checked: false },
     { id: "p13", category: "跑步用品", title: "速乾跑步上衣與運動褲", checked: false },
     { id: "p14", category: "跑步用品", title: "已穿合腳的跑鞋", checked: false },
     { id: "p15", category: "跑步用品", title: "運動襪", checked: false },

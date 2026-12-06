@@ -1,5 +1,5 @@
 const STORAGE_KEY = "tokyo-sansaku-state-v1";
-const ITINERARY_RESET_VERSION = 4;
+const ITINERARY_RESET_VERSION = 7;
 
 export function loadState(fallback) {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -14,7 +14,10 @@ export function loadState(fallback) {
   const storedItineraryVersion = Number.isInteger(parsed.itineraryVersion) ? parsed.itineraryVersion : 0;
   if (storedItineraryVersion < fallback.itineraryVersion) {
     if (storedItineraryVersion < ITINERARY_RESET_VERSION) {
-      state.activities = structuredClone(fallback.activities);
+      const customActivities = state.activities.filter((activity) =>
+        activity && typeof activity.id === "string" && activity.id.startsWith("custom-")
+      );
+      state.activities = [...structuredClone(fallback.activities), ...customActivities];
       state.shopping = structuredClone(fallback.shopping);
     }
     state.itineraryVersion = fallback.itineraryVersion;

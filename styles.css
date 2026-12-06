@@ -1,5 +1,6 @@
 :root {
   --type-scale: 1.15;
+  --muted-small-size: calc(var(--type-scale) * 11px);
   font-family: "DM Sans", "Noto Sans TC", system-ui, sans-serif;
   color: #242a28;
   background: #f6f7f4;
@@ -156,6 +157,13 @@ h1 em { font-style: normal; color: var(--indigo); }
 .flight-point small { margin-top: 2px; color: #a2aaa4; font-size: calc(var(--type-scale) * 9px); }
 .flight-point:last-child { text-align: right; }
 .flight-route-arrow { color: #8ca192; text-align: center; }
+.flight-card-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #eff1ee; }
+.flight-card-details small, .flight-card-details strong { display: block; }
+.flight-card-details small { margin-bottom: 3px; color: #9aa39d; font-size: calc(var(--type-scale) * 9px); }
+.flight-card-details strong { color: #45554d; font-size: calc(var(--type-scale) * 10px); line-height: 1.45; }
+.flight-baggage-note, .flight-card-note { margin: 9px 0 0; color: #6f7a73; font-size: calc(var(--type-scale) * 9px); line-height: 1.55; }
+.flight-info-links { display: flex; flex-wrap: wrap; gap: 5px 11px; margin-top: 9px; }
+.flight-info-links a { color: #617b6d; font-size: calc(var(--type-scale) * 9px); text-decoration: underline; text-underline-offset: 2px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin: 31px 0 13px; }
 .section-heading .eyebrow { margin-bottom: 5px; }
 .section-heading h2 { margin: 0; font-size: calc(var(--type-scale) * 17px); letter-spacing: -.03em; }
@@ -226,6 +234,20 @@ h1 em { font-style: normal; color: var(--indigo); }
 .day-panel-heading .eyebrow { font-size: calc(var(--type-scale) * 10px); }
 .day-panel-heading h2 { margin: 5px 0 0; font-size: calc(var(--type-scale) * 18px); }
 .day-weather { color: #87958a; font-size: calc(var(--type-scale) * 10px); }
+.rain-plan { margin-top: 14px; padding: 11px 13px; border: 1px solid #dfeaf0; border-radius: 9px; background: #f5f9fb; }
+.rain-plan[hidden] { display: none; }
+.rain-plan summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; color: #496d7c; cursor: pointer; font-size: calc(var(--type-scale) * 12px); font-weight: 700; list-style: none; }
+.rain-plan summary::-webkit-details-marker { display: none; }
+.rain-plan summary::after { content: "+"; margin-left: auto; color: #7694a0; font-size: calc(var(--type-scale) * 16px); }
+.rain-plan[open] summary::after { content: "−"; }
+.rain-plan summary small { color: #8297a0; font-size: calc(var(--type-scale) * 10px); font-weight: 400; }
+.rain-plan-note { margin: 10px 0 12px; color: #647d87; font-size: calc(var(--type-scale) * 11px); line-height: 1.7; }
+.rain-plan-list { display: grid; gap: 10px; }
+.rain-plan-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; padding-top: 9px; border-top: 1px solid #e3edf1; }
+.rain-plan-item time { color: #698797; font-size: calc(var(--type-scale) * 11px); }
+.rain-plan-item h3 { margin: 0 0 3px; color: #465e68; font-size: calc(var(--type-scale) * 12px); }
+.rain-plan-item p { margin: 0; color: #82939a; font-size: calc(var(--type-scale) * 10px); line-height: 1.6; }
+.rain-plan-item .rain-plan-item-note { margin-top: 3px; color: #6d8088; }
 .timeline { padding-top: 13px; }
 .timeline-item { display: grid; grid-template-columns: 43px 16px 1fr 24px; gap: 11px; position: relative; min-height: 76px; }
 .timeline-item:not(:last-child) .timeline-marker::after { content: ""; position: absolute; top: 10px; bottom: -11px; left: 7px; width: 1px; background: #e4ebe5; }
@@ -369,6 +391,24 @@ h1 em { font-style: normal; color: var(--indigo); }
 .empty-note { color: #9ba49d; font-size: calc(var(--type-scale) * 10px); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
+.app-shell :is(
+  .brand small, .eyebrow, .trip-dates, .nav-caption, .offline-card small,
+  .sidebar-note, .connection-status, .stat-heading, .stat-card > strong small,
+  .stat-card > p, .budget-row, .weather-note, .weather-forecast-meta > span,
+  .forecast-date small, .forecast-rain, .weather-attribution,
+  .flight-section-heading > span, .flight-card-heading > small, .flight-point small,
+  .flight-card-details small, .flight-baggage-note, .flight-card-note,
+  .stay-card > p, .stay-direction-line, .date-label, .mini-schedule-item small,
+  .check-summary p, .day-tab small, .day-weather, .rain-plan summary small,
+  .rain-plan-item p, .timeline-content p, .day-aside p, .transport-leg-route p,
+  .transport-leg-facts, .transport-disclaimer, .shopping-disclaimer, .route-area,
+  .route-note, .gpx-map-caption, .running-safety p, .expense-total-card > p,
+  .expense-hint p, .expense-name small, .packing-group h2 span, .page-footer,
+  .empty-note
+) {
+  font-size: var(--muted-small-size);
+}
+
 @media (min-width: 1500px) { .main-content { padding-right: 70px; padding-left: 70px; } }
 @media (max-width: 1100px) {
   .sidebar { width: 215px; padding-right: 15px; padding-left: 15px; }
@@ -456,6 +496,8 @@ h1 em { font-style: normal; color: var(--indigo); }
   .day-panel-heading .eyebrow { font-size: calc(var(--type-scale) * 11px); }
   .day-panel-heading h2 { font-size: calc(var(--type-scale) * 19px); }
   .day-weather { font-size: calc(var(--type-scale) * 10px); }
+  .rain-plan { padding: 10px; }
+  .rain-plan-item { grid-template-columns: 63px minmax(0, 1fr); gap: 6px; }
   .timeline-item { grid-template-columns: 35px 13px 1fr 19px; gap: 7px; }
   .timeline-item time { font-size: calc(var(--type-scale) * 13px); }
   .activity-kind { font-size: calc(var(--type-scale) * 11px); }

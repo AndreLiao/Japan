@@ -1,4 +1,4 @@
-const CACHE_NAME = "tokyo-sansaku-v24";
+const CACHE_NAME = "tokyo-sansaku-v29";
 const APP_SHELL = [
   "./",
   "./index.html",

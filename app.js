@@ -211,24 +211,44 @@ function renderOverview() {
       <span class="stay-direction-duration">${escapeHTML(direction.duration)}</span>
     </li>`).join("");
   $("#stay-map-link").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lodging.name} ${lodging.address}`)}`;
-  $("#flight-list").innerHTML = flights.map((flight) => `
-    <article class="flight-card">
-      <div class="flight-card-heading">
-        <span class="day-tag">${escapeHTML(flight.direction)}</span>
-        <strong>${escapeHTML(flight.flightNumber)}</strong>
-        <small>${escapeHTML(flight.date)}</small>
-      </div>
-      <div class="flight-route">
-        <div class="flight-point"><strong>${escapeHTML(flight.departureTime)}</strong><span>${escapeHTML(flight.departureAirport)}</span><small>起飛</small></div>
-        <span class="flight-route-arrow" aria-hidden="true">→</span>
-        <div class="flight-point"><strong>${escapeHTML(flight.arrivalTime)}</strong><span>${escapeHTML(flight.arrivalAirport)}</span><small>抵達</small></div>
-      </div>
-    </article>`).join("");
+  $("#flight-list").innerHTML = flights.map((flight) => {
+    const details = [
+      ["成田航廈", flight.naritaTerminal],
+      ["建議抵達機場", flight.airportArriveBy],
+      ["網路報到截止", flight.checkInDeadline],
+      ["登機門到達建議", flight.gateArrivalBy]
+    ].filter(([, value]) => value);
+    const infoLinks = [
+      ["成田航廈資訊", flight.terminalInfoUrl],
+      ["華航報到資訊", flight.checkInInfoUrl],
+      ["登機規定", flight.boardingInfoUrl],
+      ["托運額度", flight.baggageInfoUrl]
+    ].filter(([, url]) => url);
+    return `
+      <article class="flight-card">
+        <div class="flight-card-heading">
+          <span class="day-tag">${escapeHTML(flight.direction)}</span>
+          <strong>${escapeHTML(flight.flightNumber)}</strong>
+          <small>${escapeHTML(flight.date)}</small>
+        </div>
+        <div class="flight-route">
+          <div class="flight-point"><strong>${escapeHTML(flight.departureTime)}</strong><span>${escapeHTML(flight.departureAirport)}</span><small>起飛</small></div>
+          <span class="flight-route-arrow" aria-hidden="true">→</span>
+          <div class="flight-point"><strong>${escapeHTML(flight.arrivalTime)}</strong><span>${escapeHTML(flight.arrivalAirport)}</span><small>抵達</small></div>
+        </div>
+        ${details.length ? `<div class="flight-card-details">${details.map(([label, value]) => `
+          <div><small>${escapeHTML(label)}</small><strong>${escapeHTML(value)}</strong></div>`).join("")}</div>` : ""}
+        ${flight.baggageAllowance ? `<p class="flight-baggage-note">${escapeHTML(flight.baggageAllowance)}</p>` : ""}
+        ${flight.gateArrivalBy ? '<p class="flight-card-note">華航要求至少起飛前 40 分鐘抵達登機門；實際關門時間與櫃檯截止依登機證及現場公告。</p>' : ""}
+        ${infoLinks.length ? `<div class="flight-info-links">${infoLinks.map(([label, url]) => `
+          <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`).join("")}</div>` : ""}
+      </article>`;
+  }).join("");
 
   const todayActivities = state.activities
     .filter((activity) => activity.day === tripDays[0].id)
     .sort(compareActivities);
-  $("#overview-schedule").innerHTML = todayActivities.slice(0, 3).map((activity) => `
+  $("#overview-schedule").innerHTML = todayActivities.slice(0, 4).map((activity) => `
     <div class="mini-schedule-item">
       <span class="mini-time">${escapeHTML(activity.time)}</span><i></i>
       <div><strong>${escapeHTML(activity.title)}</strong><small>${escapeHTML(activity.place || activity.kind)}</small></div>
@@ -293,6 +313,18 @@ function renderItinerary() {
   $("#selected-day-title").textContent = day.title;
   $("#day-note-title").textContent = day.noteTitle;
   $("#day-note-copy").textContent = day.note;
+  const rainPlan = $("#rain-plan");
+  rainPlan.hidden = !day.rainPlan;
+  rainPlan.innerHTML = day.rainPlan ? `
+    <summary><span>☂ 雨天版行程</span><small>展開備案・不取代原行程</small></summary>
+    <p class="rain-plan-note">${escapeHTML(day.rainPlan.note)}</p>
+    <div class="rain-plan-list">${day.rainPlan.activities.map((activity) => `
+      <article class="rain-plan-item">
+        <time>${escapeHTML(activity.time)}</time>
+        <div><h3>${escapeHTML(activity.title)}</h3><p>${escapeHTML(activity.place)}</p>
+          ${activity.note ? `<p class="rain-plan-item-note">${escapeHTML(activity.note)}</p>` : ""}
+        </div>
+      </article>`).join("")}</div>` : "";
   $("#timeline").innerHTML = state.activities
     .filter((activity) => activity.day === day.id)
     .sort(compareActivities)
