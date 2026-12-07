@@ -3,6 +3,13 @@ export const tripDays = [
     id: "2026-12-09", short: "09", weekday: "週三", english: "WEDNESDAY", title: "淺草・抵達日",
     noteTitle: "入境預留彈性",
     note: "13:30 降落後，入境審查、領行李與買票／換票可能需 45–90 分鐘；順利時預計 15:00–15:30 搭 Access 特快，約 16:30 到飯店。若排隊或班次延誤，就搭下一班。仲見世先逛、記下想買的店，12/13 再採買；今天不安排跑步。",
+    mapCaption: "成田機場 T2 → 淺草周邊・日式手繪動線示意圖",
+    mapLegend: ["機場快線（Access 特快）", "淺草步行散策"],
+    mapStops: [
+      { label: "成田機場 T2", sub: "13:30 降落・Access 特快", color: "#3f5189" },
+      { label: "星野 OMO3 淺草", sub: "約 16:30 抵達 Check-in", color: "#3c6e59" },
+      { label: "淺草寺・松本清", sub: "傍晚散步・晚上藥妝", color: "#c8624a" }
+    ],
     rainPlan: {
       note: "照原定入境與搭車緩衝，不要為了追行程趕車；抵達飯店先換乾衣服。雨勢大就取消戶外夜拍，改去室內展望台。",
       activities: [
@@ -16,6 +23,13 @@ export const tripDays = [
     id: "2026-12-10", short: "10", weekday: "週四", english: "THURSDAY", title: "哈利波特影城・池袋",
     noteTitle: "指定時段門票",
     note: "成人票約 ¥6,600–¥7,300；提前確認官方日期與時段，建議提早 20 分鐘到。遲到可能無法入場，規則以票券公告為準。影城全室內；早起日不跑步。",
+    mapCaption: "淺草 ↔ 豐島園 ↔ 池袋・日式手繪動線示意圖",
+    mapLegend: ["去程（往豐島園）", "回程（經池袋）"],
+    mapStops: [
+      { label: "淺草・OMO3", sub: "07:35 出發／晚上回程", color: "#3c6e59" },
+      { label: "哈利波特影城", sub: "09:00 豐島園站", color: "#3f5189" },
+      { label: "池袋（藍瓶・Tabio）", sub: "14:00 下午行程", color: "#c8624a" }
+    ],
     rainPlan: {
       note: "原行程已有哈利波特影城指定時段，且影城全室內，優先保留已購門票；以下上野方案只適用於影城尚未訂票或已取消的情況，不要和影城行程硬塞在同一天。",
       activities: [
@@ -30,6 +44,14 @@ export const tripDays = [
     id: "2026-12-11", short: "11", weekday: "週五", english: "FRIDAY", title: "銀杏・原宿・晴空塔・澀谷",
     noteTitle: "電器先核對電壓",
     note: "外苑銀杏與原宿順遊。日本 100V，購買前確認標示 100–240V；日本版 Dyson 不適合直接帶回台灣，重型電鍋可考慮日本 Amazon 寄送。",
+    mapCaption: "淺草 → 外苑原宿 → 晴空塔／秋葉原／上野 → 澀谷・日式手繪動線示意圖",
+    mapLegend: ["上午（往西賞銀杏）", "下午至晚上（折返購物＆點燈）"],
+    mapStops: [
+      { label: "淺草・OMO3", sub: "09:00 銀座線出發", color: "#3c6e59" },
+      { label: "外苑銀杏・原宿", sub: "09:30 銀杏大道・表參道", color: "#b08135" },
+      { label: "晴空塔・秋葉原・上野", sub: "12:30 起逛街＋補給", color: "#417b98" },
+      { label: "澀谷青之洞窟", sub: "17:00 點燈・銀座線回淺草", color: "#3f5189" }
+    ],
     rainPlan: {
       note: "此豐洲方案會取代原本戶外散步與部分購物行程；teamLab Planets 必須先預約指定時段，確認有票並決定改行程後再採用。",
       activities: [
@@ -44,6 +66,14 @@ export const tripDays = [
     id: "2026-12-12", short: "12", weekday: "週六", english: "SATURDAY", title: "東大銀杏・築地・點燈馬拉松",
     noteTitle: "冷雨日・購物主力",
     note: "依序走東大、築地、銀座、丸之內、東京車站、六本木。若雨勢轉小，六本木可多留 30 分鐘；活動時間以現場公告為準。",
+    mapCaption: "東大 → 築地／銀座 → 丸之內／東京車站 → 六本木・日式手繪動線示意圖",
+    mapLegend: ["白天順行（北往南）", "晚間回淺草（地鐵）"],
+    mapStops: [
+      { label: "東大本鄉銀杏", sub: "07:30 淺草出發約 25 分", color: "#b08135" },
+      { label: "築地・銀座（Polène）", sub: "10:30 早午餐・下午逛街", color: "#c8624a" },
+      { label: "丸之內・東京車站", sub: "16:00 聖誕燈飾・伴手禮", color: "#417b98" },
+      { label: "六本木點燈", sub: "18:30 櫸坂・轉銀座線回淺草", color: "#3f5189" }
+    ],
     rainPlan: {
       note: "週六人潮較多，晴空塔與室內景點提早入場；展望台能見度差時，可取消上塔，把時間留給 Solamachi、水族館或天文館。門票與營業時間依官方公告確認。",
       activities: [
@@ -58,6 +88,13 @@ export const tripDays = [
     id: "2026-12-13", short: "13", weekday: "週日", english: "SUNDAY", title: "淺草・回程",
     noteTitle: "10:00 從飯店出發去成田",
     note: "建議 10:00 從飯店出發，預計 11:00–11:30 抵達成田第 2 航廈，確保 12:00 前到機場，並保留班距及交通緩衝。09:30–09:45 快速完成仲見世最後採買，09:45 回飯店取行李、退房；10:00 搭 Access 特快。",
+    mapCaption: "淺草 OMO3・仲見世通 → 成田機場 T2・日式手繪動線示意圖",
+    mapLegend: ["淺草最後採買", "Access 特快往機場"],
+    mapStops: [
+      { label: "星野 OMO3 淺草", sub: "09:00 早餐・09:45 退房", color: "#3c6e59" },
+      { label: "仲見世通", sub: "09:30 最後採買・步行 1 分", color: "#c8624a" },
+      { label: "成田機場 T2", sub: "10:00 出發・14:35 起飛", color: "#3f5189" }
+    ],
     rainPlan: {
       note: "保留 10:00 從 OMO3 出發、目標 12:00 前抵達成田 T2。12:00 才從東京站出發，無法符合 12:00 前到機場的目標；東京站地下街伴手禮已安排在 12/12，當天不建議再繞去東京站。",
       activities: [
@@ -197,6 +234,30 @@ export const backupPlaces = [
         ]
       }
     ]
+  },
+  {
+    name: "mont-bell",
+    note: "可依行程選擇新宿南口店或東京京橋店；東京京橋店離 Day 4 銀座／東京車站很近。",
+    options: [
+      {
+        name: "mont-bell 新宿南口店",
+        address: "〒151-0053 東京都渋谷区代々木2-4-9 NMF新宿南口ビル 1階",
+        access: [
+          "靠近 JR 新宿站南口。"
+        ]
+      },
+      {
+        name: "mont-bell 東京京橋店",
+        address: "〒104-0031 東京都中央區京橋 3 丁目 1 番 1 號 東京廣場花園（TOKYO SQUARE GARDEN）1、2 樓",
+        facts: [
+          { label: "營業時間", value: "11:00–21:00" }
+        ],
+        access: [
+          "東京 Metro 銀座線「京橋站」3 號出口直達。",
+          "從 JR 東京車站（八重洲側）步行約 6 分鐘。"
+        ]
+      }
+    ]
   }
 ];
 
@@ -322,14 +383,14 @@ export const runningRoutes = [
 
 export const initialState = {
   selectedDay: "2026-12-09",
-  itineraryVersion: 11,
+  itineraryVersion: 13,
   activities: [
     { id: "a1", day: "2026-12-09", time: "13:30", title: "CI0100 降落成田", place: "成田機場 NRT", kind: "航班", note: "降落時間；入境審查、領行李與買票／換票另預留 45–90 分鐘，依現場排隊狀況調整。" },
     { id: "a2", day: "2026-12-09", time: "14:30–15:00", title: "入境審查・領行李・買票／換票", place: "成田機場 NRT", kind: "入境", note: "順利時預計在此時段完成；若入境或行李延誤，不要趕車，改搭下一班 Access 特快。" },
     { id: "a3", day: "2026-12-09", time: "15:00–15:30", title: "搭乘 Access 特快前往淺草", place: "成田機場 → 淺草站", kind: "交通", note: "預留買票與等車彈性；直通都營淺草線，車程約 60 分鐘，班次及實際到站時間出發前確認。", illustration: "plane" },
     { id: "a42", day: "2026-12-09", time: "16:30 左右", title: "抵達 OMO3・Check-in 放行李", place: "星野 OMO3 淺草", kind: "住宿", note: "依搭到的 Access 特快班次與交通狀況調整抵達時間。" },
     { id: "a4", day: "2026-12-09", time: "17:00", title: "淺草寺 → 仲見世通 → 奧淺草", place: "飯店周邊", kind: "散步", note: "Check-in 後再出發；傍晚可拍雷門。仲見世先逛不買，記下 12/13 想買的品項。", illustration: "temple" },
-    { id: "a5", day: "2026-12-09", time: "晚上", title: "唐吉訶德淺草店・先買藥妝", place: "飯店步行約 5 分鐘", kind: "購物", note: "購買痠痛貼布、面膜；第一天不買伴手禮。" },
+    { id: "a5", day: "2026-12-09", time: "晚上", title: "松本清淺草店・先買藥妝", place: "淺草周邊（步行可達）", kind: "購物", note: "購買合利他命、痠痛貼布、面膜；第一天不買伴手禮。" },
     { id: "a6", day: "2026-12-09", time: "20:30", title: "OMO Base 夜景・宵夜", place: "OMO3 淺草 13 樓", kind: "休息", note: "免費落語之夜、江戶屋台導覽依飯店當晚公告與場次參加。" },
     { id: "a7", day: "2026-12-10", time: "07:00", title: "起床・外出買早餐", place: "淺草周邊／沿途超商或店家", kind: "早餐", note: "不在飯店 13 樓吃早餐，改在外面買東西吃。" },
     { id: "a8", day: "2026-12-10", time: "07:35", title: "淺草出發前往豐島園", place: "淺草 → 上野 → 新宿 → 豐島園", kind: "交通", note: "銀座線到上野，轉 JR 山手線至新宿，再轉都營大江戶線；約 50–55 分鐘。" },
@@ -370,8 +431,9 @@ export const initialState = {
   ],
   expenses: [],
   shopping: [
-    { id: "s3", day: "2026-12-09", store: "唐吉訶德淺草店", title: "痠痛貼布", checked: false },
-    { id: "s4", day: "2026-12-09", store: "唐吉訶德淺草店", title: "面膜", checked: false },
+    { id: "s2", day: "2026-12-09", store: "松本清淺草店", title: "合利他命", checked: false },
+    { id: "s3", day: "2026-12-09", store: "松本清淺草店", title: "痠痛貼布", checked: false },
+    { id: "s4", day: "2026-12-09", store: "松本清淺草店", title: "面膜", checked: false },
     { id: "s5", day: "2026-12-10", store: "東京華納兄弟哈利波特影城", title: "學院袍", checked: false },
     { id: "s6", day: "2026-12-10", store: "東京華納兄弟哈利波特影城", title: "魔杖", checked: false },
     { id: "s7", day: "2026-12-10", store: "東京華納兄弟哈利波特影城", title: "冬季限定商品", checked: false },
