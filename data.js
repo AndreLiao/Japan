@@ -467,7 +467,7 @@ export const runningRoutes = [
 
 export const initialState = {
   selectedDay: "2026-12-09",
-  itineraryVersion: 19,
+  itineraryVersion: 20,
   activities: [
     { id: "a1", day: "2026-12-09", time: "13:30", title: "CI0100 降落成田", place: "成田機場 NRT", kind: "航班", note: "降落時間；入境審查、領行李與買票／換票另預留 45–90 分鐘，依現場排隊狀況調整。" },
     { id: "a2", day: "2026-12-09", time: "14:30–15:00", title: "入境審查・領行李・買票／換票", place: "成田機場 NRT", kind: "入境", note: "順利時預計在此時段完成；若入境或行李延誤，不要趕車，改搭下一班 Access 特快。" },
@@ -503,10 +503,10 @@ export const initialState = {
     { id: "a31", day: "2026-12-12", time: "下午", title: "銀座逛街・聖誕禮盒", place: "銀座三越・GINZA SIX", kind: "購物", note: "購物主力日；可找 Press Butter Sand、Yoku Moku 聖誕包裝。", illustration: "shopping" },
     { id: "a48", day: "2026-12-12", time: "下午", title: "Polène 包包（GINZA SIX 門市）", place: "GINZA SIX 1F（銀座站 A3 出口步行約 2 分）", kind: "購物", note: "每日 10:30–20:30；就在 GINZA SIX 內，逛街順路且全室內不怕下雨。", illustration: "shopping" },
     { id: "a32", day: "2026-12-12", time: "16:00", title: "丸之內聖誕樹・香檳金燈飾", place: "丸之內", kind: "活動", note: "燈飾範圍與點燈時間以現場公告為準。", illustration: "lights" },
-    { id: "a34", day: "2026-12-12", time: "18:00", title: "東京車站一番街・集中買伴手禮", place: "東京車站", kind: "購物", note: "NewYork Perfect Cheese、Press Butter Sand、東京香蕉寶可夢聯名、N.Y.C. SAND、Yoku Moku；熱門品項售完為止。", illustration: "station" },
+    { id: "a34", day: "2026-12-12", time: "18:00", title: "東京車站一番街・集中買伴手禮", place: "東京車站", kind: "購物", note: "PISTA & TOKYO、BRULEE MERIZE、Butter Butler、neko chef、VANILLABEANS、茶織屋 CHAORI-YA；熱門品項售完為止。", illustration: "station" },
     { id: "a35", day: "2026-12-12", time: "18:30", title: "六本木櫸坂・東京中城點燈", place: "六本木櫸坂・東京鐵塔・東京中城", kind: "活動", note: "看櫸坂燈海與東京鐵塔，再看東京中城泡泡燈光秀；泡泡燈光秀資訊及 12/20 結束日期請以主辦公告為準。若雨勢轉小可多留 30 分鐘。", illustration: "lights" },
     { id: "a38", day: "2026-12-13", time: "09:00", title: "最後一次飯店早餐・晨景", place: "OMO3 淺草 13 樓", kind: "早餐", note: "欣賞淺草寺與晴空塔晨景。" },
-      { id: "a39", day: "2026-12-13", time: "09:30–09:45", title: "仲見世通最後採買", place: "仲見世通・淺草周邊", kind: "購物", note: "快速購買已選定的淺草限定燒或小店商品；09:45 回飯店取行李、退房。", illustration: "temple" },
+      { id: "a39", day: "2026-12-13", time: "09:30–09:45", title: "仲見世通最後採買", place: "仲見世通・淺草周邊", kind: "購物", note: "快速購買已選定的小店商品；09:45 回飯店取行李、退房。", illustration: "temple" },
       { id: "a43", day: "2026-12-13", time: "09:45", title: "回飯店取行李・退房", place: "星野 OMO3 淺草", kind: "住宿", note: "最後確認房間與行李，再前往淺草站。" },
       { id: "a40", day: "2026-12-13", time: "10:00", title: "從飯店出發搭 Access 特快去成田", place: "OMO3 淺草 → 淺草站 → 成田機場", kind: "交通", note: "步行至淺草站後搭乘京成 Access 特快，車程約 60 分鐘；預計 11:00–11:30 抵達成田第 2 航廈，確保 12:00 前到機場並保留交通緩衝。" },
       { id: "a44", day: "2026-12-13", time: "11:00–11:30", title: "抵達成田第 2 航廈・報到託運", place: "成田機場 T2", kind: "機場", note: "目標 12:00 前抵達，距離 14:35 起飛至少約 2 小時 35 分；確認報到櫃檯與登機門資訊。" },
@@ -526,14 +526,13 @@ export const initialState = {
     { id: "s36", day: "2026-12-11", store: "Tabio 靴下屋（LUMINE 2／LUMINE EST）", title: "Tabio Sports 馬拉松五指中筒襪（Racing Run 五本指）", checked: false },
     { id: "s37", day: "2026-12-11", store: "Alpen TOKYO 新宿東口", title: "aminoVITAL 能量果凍／BCAA 粉末包（金裝／藍裝）", checked: false },
     { id: "s38", day: "2026-12-11", store: "Alpen TOKYO 新宿東口", title: "跑鞋或跑步裝備（帶護照正本辦免稅）", checked: false },
-    { id: "s16", day: "2026-12-12", store: "銀座三越／GINZA SIX", title: "聖誕限定禮盒", checked: false },
-    { id: "s22", day: "2026-12-12", store: "東京車站一番街", title: "NewYork Perfect Cheese", checked: false },
-    { id: "s23", day: "2026-12-12", store: "東京車站一番街", title: "Press Butter Sand 聖誕包裝", checked: false },
-    { id: "s24", day: "2026-12-12", store: "東京車站一番街", title: "N.Y.C. SAND", checked: false },
-    { id: "s11", day: "2026-12-12", store: "東京車站一番街", title: "東京香蕉寶可夢聯名", checked: false },
-    { id: "s25", day: "2026-12-13", store: "仲見世通", title: "淺草限定燒", checked: false },
-    { id: "s26", day: "2026-12-13", store: "淺草周邊小店", title: "前幾天記下的店家與商品", checked: false },
-    { id: "s33", day: "2026-12-12", store: "東京車站一番街", title: "Yoku Moku 聖誕包裝", checked: false }
+    { id: "s39", day: "2026-12-12", store: "東京車站一番街", title: "PISTA & TOKYO 開心果夾心餅乾（開心果香濃，看板招牌）", checked: false },
+    { id: "s40", day: "2026-12-12", store: "東京車站一番街", title: "BRULEE MERIZE 焦糖布蕾塔／千層酥（焦糖布蕾奶油塔、開心果布蕾塔）", checked: false },
+    { id: "s41", day: "2026-12-12", store: "東京車站一番街", title: "Butter Butler 奶油千層酥（期間限定、奶油香濃酥脆）", checked: false },
+    { id: "s42", day: "2026-12-12", store: "東京車站一番街", title: "neko chef 貓咪費南雪（貓咪鐵盒可愛，送禮討喜）", checked: false },
+    { id: "s43", day: "2026-12-12", store: "東京車站一番街", title: "VANILLABEANS 巧克力夾心餅乾（濃郁不膩、精品紙袋包裝）", checked: false },
+    { id: "s44", day: "2026-12-12", store: "東京車站一番街", title: "茶織屋 CHAORI-YA（焙茶／抹茶米果、焙茶千層酥，不愛太甜首選）", checked: false },
+    { id: "s26", day: "2026-12-13", store: "淺草周邊小店", title: "前幾天記下的店家與商品", checked: false }
   ],
   packing: [
     { id: "p1", category: "重要文件", title: "護照", checked: false },
