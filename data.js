@@ -322,14 +322,14 @@ export const runningRoutes = [
 
 export const initialState = {
   selectedDay: "2026-12-09",
-  itineraryVersion: 10,
+  itineraryVersion: 11,
   activities: [
     { id: "a1", day: "2026-12-09", time: "13:30", title: "CI0100 降落成田", place: "成田機場 NRT", kind: "航班", note: "降落時間；入境審查、領行李與買票／換票另預留 45–90 分鐘，依現場排隊狀況調整。" },
     { id: "a2", day: "2026-12-09", time: "14:30–15:00", title: "入境審查・領行李・買票／換票", place: "成田機場 NRT", kind: "入境", note: "順利時預計在此時段完成；若入境或行李延誤，不要趕車，改搭下一班 Access 特快。" },
     { id: "a3", day: "2026-12-09", time: "15:00–15:30", title: "搭乘 Access 特快前往淺草", place: "成田機場 → 淺草站", kind: "交通", note: "預留買票與等車彈性；直通都營淺草線，車程約 60 分鐘，班次及實際到站時間出發前確認。", illustration: "plane" },
     { id: "a42", day: "2026-12-09", time: "16:30 左右", title: "抵達 OMO3・Check-in 放行李", place: "星野 OMO3 淺草", kind: "住宿", note: "依搭到的 Access 特快班次與交通狀況調整抵達時間。" },
     { id: "a4", day: "2026-12-09", time: "17:00", title: "淺草寺 → 仲見世通 → 奧淺草", place: "飯店周邊", kind: "散步", note: "Check-in 後再出發；傍晚可拍雷門。仲見世先逛不買，記下 12/13 想買的品項。", illustration: "temple" },
-    { id: "a5", day: "2026-12-09", time: "晚上", title: "唐吉訶德淺草店・先買藥妝", place: "飯店步行約 5 分鐘", kind: "購物", note: "購買 EVE、合利他命、痠痛貼布、面膜；第一天不買伴手禮。" },
+    { id: "a5", day: "2026-12-09", time: "晚上", title: "唐吉訶德淺草店・先買藥妝", place: "飯店步行約 5 分鐘", kind: "購物", note: "購買痠痛貼布、面膜；第一天不買伴手禮。" },
     { id: "a6", day: "2026-12-09", time: "20:30", title: "OMO Base 夜景・宵夜", place: "OMO3 淺草 13 樓", kind: "休息", note: "免費落語之夜、江戶屋台導覽依飯店當晚公告與場次參加。" },
     { id: "a7", day: "2026-12-10", time: "07:00", title: "起床・外出買早餐", place: "淺草周邊／沿途超商或店家", kind: "早餐", note: "不在飯店 13 樓吃早餐，改在外面買東西吃。" },
     { id: "a8", day: "2026-12-10", time: "07:35", title: "淺草出發前往豐島園", place: "淺草 → 上野 → 新宿 → 豐島園", kind: "交通", note: "銀座線到上野，轉 JR 山手線至新宿，再轉都營大江戶線；約 50–55 分鐘。" },
@@ -370,8 +370,6 @@ export const initialState = {
   ],
   expenses: [],
   shopping: [
-    { id: "s1", day: "2026-12-09", store: "唐吉訶德淺草店", title: "EVE 止痛藥", checked: false },
-    { id: "s2", day: "2026-12-09", store: "唐吉訶德淺草店", title: "合利他命", checked: false },
     { id: "s3", day: "2026-12-09", store: "唐吉訶德淺草店", title: "痠痛貼布", checked: false },
     { id: "s4", day: "2026-12-09", store: "唐吉訶德淺草店", title: "面膜", checked: false },
     { id: "s5", day: "2026-12-10", store: "東京華納兄弟哈利波特影城", title: "學院袍", checked: false },
@@ -424,12 +422,14 @@ export const initialState = {
     { id: "p22", category: "衣物配件", title: "額外襪子 2 雙（雨天替換）", checked: false },
     { id: "p23", category: "隨身用品", title: "夾鏈袋 1 個（收濕口罩／票券）", checked: false },
     { id: "p24", category: "其他", title: "大塑膠袋 1 個（隔開濕衣服與濕傘）", checked: false },
+    { id: "p30", category: "其他", title: "購物袋", checked: false },
     { id: "p13", category: "跑步用品", title: "速乾跑步上衣與運動褲", checked: false },
     { id: "p14", category: "跑步用品", title: "已穿合腳的跑鞋", checked: false },
     { id: "p15", category: "跑步用品", title: "運動襪", checked: false },
     { id: "p16", category: "跑步用品", title: "輕便防風外套與手套（清晨保暖）", checked: false },
     { id: "p26", category: "跑步用品", title: "脖圍", checked: false },
     { id: "p27", category: "跑步用品", title: "一般帽子與毛帽", checked: false },
+    { id: "p29", category: "跑步用品", title: "薄外套", checked: false },
     { id: "p17", category: "跑步用品", title: "手機腰包、運動毛巾與替換衣物", checked: false }
   ]
 };

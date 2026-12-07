@@ -1,4 +1,4 @@
-const CACHE_NAME = "tokyo-sansaku-v41";
+const CACHE_NAME = "tokyo-sansaku-v42";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -13,7 +13,8 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon.svg"
+  "./icons/icon.svg",
+  "./images/omo3-asakusa.jpg"
 ];
 
 self.addEventListener("install", (event) => {

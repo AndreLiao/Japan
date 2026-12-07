@@ -1332,6 +1332,28 @@ h1 em {
   font-size: 10px;
 }
 
+.stay-photo {
+  margin: 12px 0 0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line-soft);
+  background: #1b1e20;
+  box-shadow: var(--shadow-xs);
+}
+
+.stay-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.stay-card:hover .stay-photo img {
+  transform: scale(1.03);
+}
+
 .stay-card-title {
   display: flex;
   align-items: center;
