@@ -523,65 +523,68 @@ function createDayRouteMapSvg(day) {
   }
 
   if (day.id === "2026-12-11") {
-    return wrapJapaneseMapSvg(day.title, "DAY 03 · GINKGO, SKYTREE & SHIBUYA", `
+    return wrapJapaneseMapSvg(day.title, "DAY 03 · SHINJUKU ONE-STOP & SHIBUYA", `
       <!-- Sumida River -->
-      <path d="M622 10 C614 86, 636 148, 612 218 C598 258, 606 300, 592 340 L626 340 C640 298, 634 256, 646 216 C668 148, 648 86, 656 10 Z" fill="url(#jp-river)" opacity="0.82"/>
-      <text x="634" y="286" fill="#5e8792" font-size="10" font-weight="600" letter-spacing="2" writing-mode="tb">隅田川</text>
-      <!-- Parks (Meiji Jingu / Ueno) -->
-      <ellipse cx="182" cy="138" rx="58" ry="36" fill="#e9e4c5" opacity="0.8"/>
-      <ellipse cx="484" cy="148" rx="46" ry="28" fill="#dfe9dc" opacity="0.8"/>
+      <path d="M652 10 C644 86, 666 148, 642 218 C628 258, 636 300, 622 340 L656 340 C670 298, 664 256, 676 216 C698 148, 678 86, 686 10 Z" fill="url(#jp-river)" opacity="0.82"/>
+      <text x="664" y="286" fill="#5e8792" font-size="10" font-weight="600" letter-spacing="2" writing-mode="tb">隅田川</text>
+      <!-- Parks (Meiji Jingu / Shinjuku Gyoen) -->
+      <ellipse cx="326" cy="186" rx="54" ry="32" fill="#e9e4c5" opacity="0.8"/>
+      <ellipse cx="186" cy="116" rx="48" ry="28" fill="#dfe9dc" opacity="0.8"/>
+      <!-- Transfer dot: Akasaka-Mitsuke -->
+      <circle cx="468" cy="186" r="4" fill="#f8f3e8" stroke="#8c8475" stroke-width="1.8"/>
+      <text x="468" y="204" text-anchor="middle" fill="#7a7265" font-size="10" font-weight="600">赤坂見附（同月台轉乘）</text>
       <!-- Route 1: Asakusa -> Gaien/Harajuku (Indigo Dashed) -->
-      <path d="M558 106 C434 54, 294 64, 200 124" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M558 106 C434 54, 294 64, 200 124" fill="none" stroke="#3f5189" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#jp-arrow-out)"/>
-      <!-- Route 2: Harajuku -> Skytree/Akiba/Ueno -> Shibuya (Coral Solid) -->
-      <path d="M202 146 C318 172, 434 166, 514 156" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M202 146 C318 172, 434 166, 514 156" fill="none" stroke="#c8624a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#jp-arrow-back)"/>
-      <path d="M518 174 C444 238, 326 266, 224 256" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M518 174 C444 238, 326 266, 224 256" fill="none" stroke="#c8624a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#jp-arrow-back)"/>
+      <path d="M582 118 C524 146, 444 176, 352 184" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M582 118 C524 146, 444 176, 352 184" fill="none" stroke="#3f5189" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#jp-arrow-out)"/>
+      <!-- Route 2: Harajuku -> Shinjuku -> Shibuya (Coral Solid) -->
+      <path d="M312 174 C272 154, 232 134, 206 122" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M312 174 C272 154, 232 134, 206 122" fill="none" stroke="#c8624a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#jp-arrow-back)"/>
+      <path d="M180 134 C168 176, 174 214, 198 242" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M180 134 C168 176, 174 214, 198 242" fill="none" stroke="#c8624a" stroke-width="3.2" stroke-linecap="round" marker-end="url(#jp-arrow-back)"/>
+      <!-- Return hint: Shibuya -> Asakusa -->
+      <path d="M230 258 C380 264, 514 216, 588 134" fill="none" stroke="#c8624a" stroke-opacity="0.45" stroke-width="2.2" stroke-dasharray="4 5" stroke-linecap="round"/>
       <!-- Duration Pills -->
-      <rect x="318" y="60" width="114" height="22" rx="11" fill="#edf0f9" stroke="#3f5189" stroke-width="1"/>
-      <text x="375" y="75" text-anchor="middle" fill="#303f6e" font-size="10.5" font-weight="700">銀座線 約 30–35 分</text>
-      <rect x="330" y="232" width="114" height="22" rx="11" fill="#fdf0eb" stroke="#c8624a" stroke-width="1"/>
-      <text x="387" y="247" text-anchor="middle" fill="#a34d38">上野→澀谷 約 30 分</text>
+      <rect x="408" y="132" width="114" height="22" rx="11" fill="#edf0f9" stroke="#3f5189" stroke-width="1"/>
+      <text x="465" y="147" text-anchor="middle" fill="#303f6e" font-size="10.5" font-weight="700">銀座線 約 30–35 分</text>
+      <rect x="220" y="128" width="66" height="20" rx="10" fill="#fdf0eb" stroke="#c8624a" stroke-width="1"/>
+      <text x="253" y="142" text-anchor="middle" fill="#a34d38" font-size="10" font-weight="700">約 5 分</text>
+      <rect x="372" y="236" width="118" height="22" rx="11" fill="#fdf0eb" stroke="#c8624a" stroke-width="1"/>
+      <text x="431" y="251" text-anchor="middle" fill="#a34d38" font-size="10" font-weight="700">銀座線直達回淺草</text>
       <!-- STOP 01: Asakusa OMO3 -->
-      <g transform="translate(572, 108)">
+      <g transform="translate(598, 114)">
         <circle r="15" fill="#ffffff" stroke="#3c6e59" stroke-width="3.5"/>
         <text y="4.5" text-anchor="middle" fill="#3c6e59" font-size="12" font-weight="700">01</text>
-        <rect x="22" y="-18" width="112" height="38" rx="10" fill="rgba(255,255,255,0.95)" stroke="#3c6e59" stroke-width="1.2"/>
-        <text x="78" y="-2" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">淺草・OMO3</text>
-        <text x="78" y="13" text-anchor="middle" fill="#6b746d" font-size="9.5">09:00 出發</text>
+        <rect x="-56" y="-58" width="112" height="36" rx="10" fill="rgba(255,255,255,0.95)" stroke="#3c6e59" stroke-width="1.2"/>
+        <text y="-42" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">淺草・OMO3</text>
+        <text y="-28" text-anchor="middle" fill="#6b746d" font-size="9.5">09:00 出發／回程</text>
       </g>
       <!-- STOP 02: Gaien & Harajuku -->
-      <g transform="translate(184, 138)">
+      <g transform="translate(332, 184)">
         <g transform="translate(-14, -46)">
           <path d="M14 28 C4 20, 4 6, 14 2 C24 6, 24 20, 14 28 Z" fill="#d9a84e"/>
           <path d="M14 28 L14 34" stroke="#8f6c27" stroke-width="2" stroke-linecap="round"/>
         </g>
         <circle r="15" fill="#ffffff" stroke="#b08135" stroke-width="3.5"/>
         <text y="4.5" text-anchor="middle" fill="#b08135" font-size="12" font-weight="700">02</text>
-        <rect x="-70" y="20" width="140" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#b08135" stroke-width="1.2"/>
-        <text y="37" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">外苑銀杏・原宿</text>
-        <text y="52" text-anchor="middle" fill="#6b746d" font-size="9.5">09:30 銀杏・表參道</text>
+        <rect x="-66" y="20" width="132" height="38" rx="10" fill="rgba(255,255,255,0.95)" stroke="#b08135" stroke-width="1.2"/>
+        <text y="36" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">外苑銀杏・原宿</text>
+        <text y="50" text-anchor="middle" fill="#6b746d" font-size="9.5">09:30 銀杏・表參道</text>
       </g>
-      <!-- STOP 03: Skytree / Akiba / Ueno -->
-      <g transform="translate(534, 162)">
-        <g transform="translate(68, -28)">
-          <path d="M12 0 L15 26 L18 42 L6 42 L9 26 Z" fill="#417b98"/>
-          <rect x="7" y="18" width="10" height="3" fill="#ffffff"/>
-        </g>
-        <circle r="15" fill="#ffffff" stroke="#417b98" stroke-width="3.5"/>
-        <text y="4.5" text-anchor="middle" fill="#417b98" font-size="12" font-weight="700">03</text>
-        <rect x="-86" y="20" width="172" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#417b98" stroke-width="1.2"/>
-        <text y="37" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">晴空塔・秋葉原・上野</text>
-        <text y="52" text-anchor="middle" fill="#6b746d" font-size="9.5">12:30 逛街・電器・補給</text>
+      <!-- STOP 03: Shinjuku One-Stop Shopping -->
+      <g transform="translate(186, 114)">
+        <circle r="15" fill="#ffffff" stroke="#c8624a" stroke-width="3.5"/>
+        <text y="4.5" text-anchor="middle" fill="#c8624a" font-size="12" font-weight="700">03</text>
+        <rect x="-94" y="-60" width="188" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#c8624a" stroke-width="1.2"/>
+        <text y="-43" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">新宿一站式（南口→東口）</text>
+        <text y="-28" text-anchor="middle" fill="#6b746d" font-size="9.5">藍瓶・mont-bell・Tabio・Alpen</text>
       </g>
       <!-- STOP 04: Shibuya Blue Cave -->
-      <g transform="translate(204, 254)">
+      <g transform="translate(212, 256)">
         <circle r="15" fill="#ffffff" stroke="#3f5189" stroke-width="3.5"/>
         <text y="4.5" text-anchor="middle" fill="#3f5189" font-size="12" font-weight="700">04</text>
-        <rect x="-72" y="20" width="144" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#3f5189" stroke-width="1.2"/>
-        <text y="37" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">澀谷青之洞窟</text>
-        <text y="52" text-anchor="middle" fill="#6b746d" font-size="9.5">17:00 點燈・銀座線回淺草</text>
+        <rect x="-72" y="20" width="144" height="38" rx="10" fill="rgba(255,255,255,0.95)" stroke="#3f5189" stroke-width="1.2"/>
+        <text y="36" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">澀谷青之洞窟</text>
+        <text y="50" text-anchor="middle" fill="#6b746d" font-size="9.5">17:00 點燈・銀座線回淺草</text>
       </g>
     `);
   }
@@ -621,9 +624,9 @@ function createDayRouteMapSvg(day) {
       <g transform="translate(528, 246)">
         <circle r="15" fill="#ffffff" stroke="#c8624a" stroke-width="3.5"/>
         <text y="4.5" text-anchor="middle" fill="#c8624a" font-size="12" font-weight="700">02</text>
-        <rect x="-78" y="20" width="156" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#c8624a" stroke-width="1.2"/>
-        <text y="37" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">築地・銀座（Polène）</text>
-        <text y="52" text-anchor="middle" fill="#6b746d" font-size="9.5">10:30 早午餐・GINZA SIX</text>
+        <rect x="-70" y="20" width="140" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#c8624a" stroke-width="1.2"/>
+        <text y="37" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">銀座（Polène）</text>
+        <text y="52" text-anchor="middle" fill="#6b746d" font-size="9.5">GINZA SIX・銀座三越</text>
       </g>
       <!-- STOP 03: Marunouchi & Tokyo Station -->
       <g transform="translate(350, 182)">
