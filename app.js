@@ -233,7 +233,7 @@ function renderOverview() {
         </div>
         <div class="flight-route">
           <div class="flight-point"><strong>${escapeHTML(flight.departureTime)}</strong><span>${escapeHTML(flight.departureAirport)}</span><small>起飛</small></div>
-          <span class="flight-route-arrow" aria-hidden="true">→</span>
+          <span class="flight-route-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></span>
           <div class="flight-point"><strong>${escapeHTML(flight.arrivalTime)}</strong><span>${escapeHTML(flight.arrivalAirport)}</span><small>抵達</small></div>
         </div>
         ${details.length ? `<div class="flight-card-details">${details.map(([label, value]) => `
@@ -255,21 +255,34 @@ function renderOverview() {
     </div>`).join("") || '<p class="empty-note">還沒有安排，新增一個喜歡的地方吧。</p>';
   const checked = state.packing.filter((item) => item.checked).length;
   const percentage = state.packing.length ? Math.round(checked / state.packing.length * 100) : 0;
-  $("#packing-progress").textContent = `${percentage}%`;
-  const overviewPackingBar = $("#overview-packing-bar");
-  if (overviewPackingBar) overviewPackingBar.style.width = `${percentage}%`;
   $("#check-ring-label").textContent = `${percentage}%`;
   const checkRing = $("#check-ring");
   if (checkRing) checkRing.style.setProperty("--ring-pct", `${percentage}%`);
   $("#check-summary-title").textContent = percentage === 100 ? "全部準備好了" : checked ? `已完成 ${checked} 項` : "準備中";
   $("#check-summary-copy").textContent = state.packing.length ? `還有 ${state.packing.length - checked} 項待確認。` : "新增第一項行李物品。";
 
-  const spent = state.expenses.reduce((total, expense) => total + Number(expense.amount), 0);
-  const budgetPercent = Math.min(100, Math.round(spent / tripBudget * 100));
-  $("#budget-spent").textContent = formatYen(spent);
-  $("#budget-percent").textContent = `${budgetPercent}%`;
-  $("#budget-progress").style.width = `${budgetPercent}%`;
-  $("#budget-progress").classList.toggle("over-budget", spent > tripBudget);
+  const totalShopping = state.shopping.length;
+  const boughtShopping = state.shopping.filter((item) => item.checked).length;
+  const shoppingPercent = totalShopping ? Math.round(boughtShopping / totalShopping * 100) : 0;
+  const shoppingCount = $("#overview-shopping-count");
+  if (shoppingCount) shoppingCount.innerHTML = `${boughtShopping} <small>/ ${totalShopping} 項已買</small>`;
+  const shoppingBar = $("#overview-shopping-bar");
+  if (shoppingBar) shoppingBar.style.width = `${shoppingPercent}%`;
+  const shoppingRemaining = $("#overview-shopping-remaining");
+  if (shoppingRemaining) {
+    shoppingRemaining.textContent = boughtShopping === totalShopping && totalShopping
+      ? "全部採買完成！"
+      : `還有 ${totalShopping - boughtShopping} 項待買`;
+  }
+}
+
+function updateCurrencyConverter() {
+  const input = $("#jpy-input");
+  const output = $("#twd-output");
+  if (!input || !output) return;
+  const jpy = Number(input.value);
+  const twd = Number.isFinite(jpy) && jpy > 0 ? Math.round(jpy * 0.22) : 0;
+  output.textContent = `NT$${new Intl.NumberFormat("zh-TW").format(twd)}`;
 }
 
 function renderDayTabs() {
@@ -620,6 +633,7 @@ document.addEventListener("change", (event) => {
       item.checked = event.target.checked;
       persist();
       renderShoppingList(state.selectedDay);
+      renderOverview();
     }
     return;
   }
@@ -684,6 +698,11 @@ $("#packing-form").addEventListener("submit", (event) => {
 });
 
 $("#currency-select").addEventListener("change", renderExpenses);
+const jpyInput = $("#jpy-input");
+if (jpyInput) {
+  jpyInput.addEventListener("input", updateCurrencyConverter);
+  updateCurrencyConverter();
+}
 window.addEventListener("online", updateConnection);
 window.addEventListener("offline", updateConnection);
 

@@ -136,17 +136,19 @@
           </article>
 
           <div class="stats-grid">
-            <article class="stat-card countdown-stat">
-              <div class="stat-heading"><span>旅程倒數</span><span class="stat-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
-              <strong>4 <small>天後出發</small></strong>
-              <div class="progress-track"><span id="overview-packing-bar" style="width: 0%"></span></div>
-              <p>準備進度 <b id="packing-progress">0%</b></p>
+            <article class="stat-card rate-stat">
+              <div class="stat-heading"><span>日圓即時換算</span><span class="stat-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 16-4-4 4-4"/><path d="M3 12h18"/><path d="m17 8 4 4-4 4"/></svg></span></div>
+              <div class="rate-converter">
+                <label class="rate-input-wrap" for="jpy-input"><span>¥</span><input id="jpy-input" type="number" inputmode="numeric" min="0" step="100" value="5500" aria-label="輸入日圓金額"></label>
+                <strong class="rate-result" id="twd-output">NT$1,210</strong>
+              </div>
+              <p class="rate-note">匯率 0.22 估算<span>免稅門檻 ¥5,500</span></p>
             </article>
-            <article class="stat-card budget-stat">
-              <div class="stat-heading"><span>旅費概況</span><span class="stat-icon peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5V21"/><path d="m6 3 6 7 6-7"/><path d="M6 15h12"/><path d="M6 11h12"/></svg></span></div>
-              <strong id="budget-spent">¥0</strong>
-              <div class="budget-row"><span>預算 ¥80,000</span><b id="budget-percent">0%</b></div>
-              <div class="progress-track peach-track"><span id="budget-progress" style="width: 0%"></span></div>
+            <article class="stat-card shopping-stat">
+              <div class="stat-heading"><span>必買採買進度</span><span class="stat-icon peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span></div>
+              <strong id="overview-shopping-count">0 <small>/ 0 項</small></strong>
+              <div class="progress-track peach-track"><span id="overview-shopping-bar" style="width: 0%"></span></div>
+              <p><span id="overview-shopping-remaining">待買 0 項</span><button class="text-button stat-link" data-view-link="itinerary">看清單 <span>→</span></button></p>
             </article>
             <article class="stat-card weather-stat">
               <div class="stat-heading"><span>12月的東京</span><span class="stat-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></div>
