@@ -63,13 +63,14 @@ export const tripDays = [
     }
   },
   {
-    id: "2026-12-12", short: "12", weekday: "週六", english: "SATURDAY", title: "東大銀杏・銀座・點燈馬拉松",
+    id: "2026-12-12", short: "12", weekday: "週六", english: "SATURDAY", title: "東大・小網神社・銀座・點燈馬拉松",
     noteTitle: "冷雨日・購物主力",
-    note: "依序走東大、銀座、丸之內、東京車站、六本木。若雨勢轉小，六本木可多留 30 分鐘；活動時間以現場公告為準。",
-    mapCaption: "東大 → 銀座 → 丸之內／東京車站 → 六本木・日式手繪動線示意圖",
+    note: "依序走東大、小網神社（週六建議 09:00 前後抵達較少排隊，記得帶御朱印帳）、銀座、丸之內、東京車站、六本木。若雨勢轉小，六本木可多留 30 分鐘；活動時間以現場公告為準。",
+    mapCaption: "東大 → 小網神社 → 銀座 → 丸之內／東京車站 → 六本木・日式手繪動線示意圖",
     mapLegend: ["白天順行（北往南）", "晚間回淺草（地鐵）"],
     mapStops: [
       { label: "東大本鄉銀杏", sub: "07:30 淺草出發約 25 分", color: "#b08135" },
+      { label: "小網神社", sub: "09:00 人形町 A5 出口步行 7 分", color: "#3c6e59" },
       { label: "銀座（Polène）", sub: "下午逛街・GINZA SIX", color: "#c8624a" },
       { label: "丸之內・東京車站", sub: "16:00 聖誕燈飾・伴手禮", color: "#417b98" },
       { label: "六本木點燈", sub: "18:30 櫸坂・轉銀座線回淺草", color: "#3f5189" }
@@ -365,7 +366,8 @@ export const dailyTransport = {
   ],
   "2026-12-12": [
     { origin: "Asakusa Station Tokyo", destination: "Hongo-sanchome Station Tokyo", from: "淺草 → 東京大學本鄉校區", line: "銀座線到上野，步行轉都營大江戶線至本鄉三丁目", duration: "約 20–25 分", fare: 330, mode: "transit" },
-    { origin: "Hongo-sanchome Station Tokyo", destination: "Ginza Station Tokyo", from: "本鄉 → 銀座", line: "東京 Metro 丸之內線直達銀座站（A2／A3 出口連通 GINZA SIX）", duration: "約 15 分", fare: 180, mode: "transit" },
+    { origin: "Hongo-sanchome Station Tokyo", destination: "Koami Shrine Tokyo", from: "本鄉 → 小網神社（人形町）", line: "搭都營大江戶線或丸之內線轉淺草線／日比谷線至人形町站，A5 出口步行約 7 分", duration: "約 18–22 分", fare: 220, mode: "transit" },
+    { origin: "Ningyocho Station Tokyo", destination: "Ginza Station Tokyo", from: "小網神社（人形町）→ 銀座", line: "東京 Metro 日比谷線直達銀座站（A2／A3 出口連通 GINZA SIX）", duration: "約 5–10 分", fare: 180, mode: "transit" },
     { origin: "Ginza Station Tokyo", destination: "Tokyo Station Tokyo", from: "銀座 → 東京車站", line: "丸之內線一站，或步行", duration: "約 5–15 分", fare: 180, mode: "transit" },
     { origin: "Tokyo Station Tokyo", destination: "Roppongi Station Tokyo", from: "東京車站 → 六本木", line: "丸之內線到霞關，轉日比谷線", duration: "約 20–25 分", fare: 210, mode: "transit" },
     { origin: "Roppongi Station Tokyo", destination: "Asakusa Station Tokyo", from: "六本木 → 淺草", line: "東京 Metro 日比谷線至銀座，轉東京 Metro 銀座線至淺草", duration: "約 35–40 分", fare: 260, mode: "transit" }
@@ -467,7 +469,7 @@ export const runningRoutes = [
 
 export const initialState = {
   selectedDay: "2026-12-09",
-  itineraryVersion: 20,
+  itineraryVersion: 22,
   activities: [
     { id: "a1", day: "2026-12-09", time: "13:30", title: "CI0100 降落成田", place: "成田機場 NRT", kind: "航班", note: "降落時間；入境審查、領行李與買票／換票另預留 45–90 分鐘，依現場排隊狀況調整。" },
     { id: "a2", day: "2026-12-09", time: "14:30–15:00", title: "入境審查・領行李・買票／換票", place: "成田機場 NRT", kind: "入境", note: "順利時預計在此時段完成；若入境或行李延誤，不要趕車，改搭下一班 Access 特快。" },
@@ -500,10 +502,11 @@ export const initialState = {
     { id: "a52", day: "2026-12-11", time: "15:00", title: "Alpen TOKYO・aminoVITAL 補給品", place: "新宿東口旗艦店 B2F–8F（LUMINE EST 東口步行約 2 分）", kind: "購物", note: "平日 11:00–22:00；跑步專區買 aminoVITAL 能量果凍、BCAA 粉末包（金裝／藍裝）與跑鞋裝備，放最後一站最省力（帶護照正本辦免稅）。旁有地下連通道 Metro Promenade 直通地鐵新宿三丁目／新宿站，搭丸之內線至赤坂見附同月台轉銀座線即可輕鬆回淺草。", illustration: "shopping" },
     { id: "a27", day: "2026-12-11", time: "17:00", title: "澀谷青之洞窟開幕", place: "澀谷・PARCO・109", kind: "活動", note: "預計 17:00–22:00；雨天反光效果佳，穿防水外套。開幕時間及人流依主辦公告。", illustration: "lights" },
     { id: "a28", day: "2026-12-12", time: "07:30", title: "東京大學本鄉校區銀杏", place: "本鄉三丁目站步行約 8 分鐘", kind: "散步", note: "校園銀杏狀況依當日落葉與天氣而異，順路看看，不為銀杏額外繞行。", illustration: "city" },
+    { id: "a54", day: "2026-12-12", time: "09:00", title: "小網神社（強運厄除・洗錢）", place: "東京都中央区日本橋小網町 16-23（都營淺草線人形町站 A5 出口步行約 7 分）", kind: "景點", note: "步行路線：A5 出口出來往右直走 → 第一個紅綠燈過馬路到左側 → 看到右手邊「なか卯」左轉 → 第一個十字路口右轉直走，右前方即見神社神樂殿。週六建議 09:00 前後抵達較少排隊，記得帶御朱印帳。", illustration: "temple" },
     { id: "a31", day: "2026-12-12", time: "下午", title: "銀座逛街・聖誕禮盒", place: "銀座三越・GINZA SIX", kind: "購物", note: "購物主力日；可找 Press Butter Sand、Yoku Moku 聖誕包裝。", illustration: "shopping" },
     { id: "a48", day: "2026-12-12", time: "下午", title: "Polène 包包（GINZA SIX 門市）", place: "GINZA SIX 1F（銀座站 A3 出口步行約 2 分）", kind: "購物", note: "每日 10:30–20:30；就在 GINZA SIX 內，逛街順路且全室內不怕下雨。", illustration: "shopping" },
     { id: "a32", day: "2026-12-12", time: "16:00", title: "丸之內聖誕樹・香檳金燈飾", place: "丸之內", kind: "活動", note: "燈飾範圍與點燈時間以現場公告為準。", illustration: "lights" },
-    { id: "a34", day: "2026-12-12", time: "18:00", title: "東京車站一番街・集中買伴手禮", place: "東京車站", kind: "購物", note: "PISTA & TOKYO、BRULEE MERIZE、Butter Butler、neko chef、VANILLABEANS、茶織屋 CHAORI-YA；熱門品項售完為止。", illustration: "station" },
+    { id: "a34", day: "2026-12-12", time: "18:00", title: "東京車站一番街・東京禮物調色盤買伴手禮", place: "東京車站一番街 1F（JR 八重洲北口改札外左側・免進站）", kind: "購物", note: "Tokyo Gift Palette 平日 09:30–20:30、週末例假日 09:00–20:30（約 35–40 間名產店）；集中採買 BRULEE MERIZE、Butter Butler、PISTA & TOKYO、NEWYORK PERFECT CHEESE、neko chef、VANILLABEANS、茶織屋 CHAORI-YA，熱門品項售完為止。", illustration: "station" },
     { id: "a35", day: "2026-12-12", time: "18:30", title: "六本木櫸坂・東京中城點燈", place: "六本木櫸坂・東京鐵塔・東京中城", kind: "活動", note: "看櫸坂燈海與東京鐵塔，再看東京中城泡泡燈光秀；泡泡燈光秀資訊及 12/20 結束日期請以主辦公告為準。若雨勢轉小可多留 30 分鐘。", illustration: "lights" },
     { id: "a38", day: "2026-12-13", time: "09:00", title: "最後一次飯店早餐・晨景", place: "OMO3 淺草 13 樓", kind: "早餐", note: "欣賞淺草寺與晴空塔晨景。" },
       { id: "a39", day: "2026-12-13", time: "09:30–09:45", title: "仲見世通最後採買", place: "仲見世通・淺草周邊", kind: "購物", note: "快速購買已選定的小店商品；09:45 回飯店取行李、退房。", illustration: "temple" },
@@ -526,12 +529,13 @@ export const initialState = {
     { id: "s36", day: "2026-12-11", store: "Tabio 靴下屋（LUMINE 2／LUMINE EST）", title: "Tabio Sports 馬拉松五指中筒襪（Racing Run 五本指）", checked: false },
     { id: "s37", day: "2026-12-11", store: "Alpen TOKYO 新宿東口", title: "aminoVITAL 能量果凍／BCAA 粉末包（金裝／藍裝）", checked: false },
     { id: "s38", day: "2026-12-11", store: "Alpen TOKYO 新宿東口", title: "跑鞋或跑步裝備（帶護照正本辦免稅）", checked: false },
-    { id: "s39", day: "2026-12-12", store: "東京車站一番街", title: "PISTA & TOKYO 開心果夾心餅乾（開心果香濃，看板招牌）", checked: false },
-    { id: "s40", day: "2026-12-12", store: "東京車站一番街", title: "BRULEE MERIZE 焦糖布蕾塔／千層酥（焦糖布蕾奶油塔、開心果布蕾塔）", checked: false },
-    { id: "s41", day: "2026-12-12", store: "東京車站一番街", title: "Butter Butler 奶油千層酥（期間限定、奶油香濃酥脆）", checked: false },
-    { id: "s42", day: "2026-12-12", store: "東京車站一番街", title: "neko chef 貓咪費南雪（貓咪鐵盒可愛，送禮討喜）", checked: false },
-    { id: "s43", day: "2026-12-12", store: "東京車站一番街", title: "VANILLABEANS 巧克力夾心餅乾（濃郁不膩、精品紙袋包裝）", checked: false },
-    { id: "s44", day: "2026-12-12", store: "東京車站一番街", title: "茶織屋 CHAORI-YA（焙茶／抹茶米果、焙茶千層酥，不愛太甜首選）", checked: false },
+    { id: "s39", day: "2026-12-12", store: "東京車站一番街（東京禮物調色盤 1F）", title: "PISTA & TOKYO 開心果夾心餅乾（開心果奶油內餡搭烘烤碎粒）", checked: false },
+    { id: "s40", day: "2026-12-12", store: "東京車站一番街（東京禮物調色盤 1F）", title: "BRULEE MERIZE 生布蕾塔／焦糖布蕾奶油塔（八重洲北口改札外 1F）", checked: false },
+    { id: "s41", day: "2026-12-12", store: "東京車站一番街（東京禮物調色盤 1F）", title: "Butter Butler 奶油千層酥／奶油費南雪（東京禮物調色盤限定款＋熱銷費南雪）", checked: false },
+    { id: "s45", day: "2026-12-12", store: "東京車站一番街（東京禮物調色盤 1F）", title: "NEWYORK PERFECT CHEESE 起司奶油脆餅", checked: false },
+    { id: "s42", day: "2026-12-12", store: "東京車站一番街（東京禮物調色盤 1F）", title: "neko chef 貓咪費南雪（貓咪鐵盒可愛，送禮討喜）", checked: false },
+    { id: "s43", day: "2026-12-12", store: "東京車站一番街（東京禮物調色盤 1F）", title: "VANILLABEANS 巧克力夾心餅乾（濃郁不膩、精品紙袋包裝）", checked: false },
+    { id: "s44", day: "2026-12-12", store: "東京車站一番街（東京禮物調色盤 1F）", title: "茶織屋 CHAORI-YA（焙茶／抹茶米果、焙茶千層酥，不愛太甜首選）", checked: false },
     { id: "s26", day: "2026-12-13", store: "淺草周邊小店", title: "前幾天記下的店家與商品", checked: false }
   ],
   packing: [

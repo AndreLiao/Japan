@@ -595,11 +595,13 @@ function createDayRouteMapSvg(day) {
       <path d="M642 10 C634 86, 654 152, 628 216 C614 252, 578 300, 526 340 L750 340 L750 264 C702 266, 668 232, 670 180 C674 122, 666 64, 674 10 Z" fill="url(#jp-river)" opacity="0.8"/>
       <text x="688" y="318" text-anchor="middle" fill="#5e8792" font-size="10.5" font-weight="600" letter-spacing="4">東京灣</text>
       <ellipse cx="446" cy="96" rx="44" ry="26" fill="#e9e4c5" opacity="0.8"/>
-      <!-- Daytime Route (North -> South -> West) -->
+      <!-- Daytime Route (Asakusa -> UTokyo -> Koami -> Ginza -> Marunouchi -> Roppongi) -->
       <path d="M582 78 C538 78, 502 82, 466 94" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
       <path d="M582 78 C538 78, 502 82, 466 94" fill="none" stroke="#3f5189" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#jp-arrow-out)"/>
-      <path d="M448 112 C458 164, 488 206, 514 232" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
-      <path d="M448 112 C458 164, 488 206, 514 232" fill="none" stroke="#3f5189" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#jp-arrow-out)"/>
+      <path d="M460 110 C492 128, 520 144, 542 162" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M460 110 C492 128, 520 144, 542 162" fill="none" stroke="#3f5189" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#jp-arrow-out)"/>
+      <path d="M550 188 C544 208, 538 222, 532 234" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M550 188 C544 208, 538 222, 532 234" fill="none" stroke="#3f5189" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#jp-arrow-out)"/>
       <path d="M510 242 C456 226, 408 206, 368 188" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
       <path d="M510 242 C456 226, 408 206, 368 188" fill="none" stroke="#3f5189" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#jp-arrow-out)"/>
       <path d="M332 190 C282 212, 240 232, 206 248" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
@@ -620,23 +622,31 @@ function createDayRouteMapSvg(day) {
         <text y="-40" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">東大本鄉銀杏</text>
         <text y="-26" text-anchor="middle" fill="#6b746d" font-size="9.5">07:30 晨間散步</text>
       </g>
-      <!-- STOP 02: Tsukiji & Ginza -->
-      <g transform="translate(528, 246)">
+      <!-- STOP 02: Koami Shrine -->
+      <g transform="translate(556, 174)">
+        <circle r="15" fill="#ffffff" stroke="#3c6e59" stroke-width="3.5"/>
+        <text y="4.5" text-anchor="middle" fill="#3c6e59" font-size="12" font-weight="700">02</text>
+        <rect x="20" y="-18" width="124" height="36" rx="10" fill="rgba(255,255,255,0.95)" stroke="#3c6e59" stroke-width="1.2"/>
+        <text x="82" y="-2" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">小網神社</text>
+        <text x="82" y="12" text-anchor="middle" fill="#6b746d" font-size="9.5">09:00 人形町參拜</text>
+      </g>
+      <!-- STOP 03: Ginza -->
+      <g transform="translate(528, 250)">
         <circle r="15" fill="#ffffff" stroke="#c8624a" stroke-width="3.5"/>
-        <text y="4.5" text-anchor="middle" fill="#c8624a" font-size="12" font-weight="700">02</text>
+        <text y="4.5" text-anchor="middle" fill="#c8624a" font-size="12" font-weight="700">03</text>
         <rect x="-70" y="20" width="140" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#c8624a" stroke-width="1.2"/>
         <text y="37" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">銀座（Polène）</text>
         <text y="52" text-anchor="middle" fill="#6b746d" font-size="9.5">GINZA SIX・銀座三越</text>
       </g>
-      <!-- STOP 03: Marunouchi & Tokyo Station -->
+      <!-- STOP 04: Marunouchi & Tokyo Station -->
       <g transform="translate(350, 182)">
         <circle r="15" fill="#ffffff" stroke="#417b98" stroke-width="3.5"/>
-        <text y="4.5" text-anchor="middle" fill="#417b98" font-size="12" font-weight="700">03</text>
+        <text y="4.5" text-anchor="middle" fill="#417b98" font-size="12" font-weight="700">04</text>
         <rect x="-72" y="20" width="144" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#417b98" stroke-width="1.2"/>
         <text y="37" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">丸之內・東京車站</text>
         <text y="52" text-anchor="middle" fill="#6b746d" font-size="9.5">16:00 燈飾・一番街伴手禮</text>
       </g>
-      <!-- STOP 04: Roppongi Hills -->
+      <!-- STOP 05: Roppongi Hills -->
       <g transform="translate(188, 256)">
         <g transform="translate(-14, -52)">
           <path d="M14 2 L19 36 L9 36 Z" fill="#c8624a"/>
@@ -644,7 +654,7 @@ function createDayRouteMapSvg(day) {
           <rect x="9" y="26" width="10" height="3" fill="#ffffff"/>
         </g>
         <circle r="15" fill="#ffffff" stroke="#3f5189" stroke-width="3.5"/>
-        <text y="4.5" text-anchor="middle" fill="#3f5189" font-size="12" font-weight="700">04</text>
+        <text y="4.5" text-anchor="middle" fill="#3f5189" font-size="12" font-weight="700">05</text>
         <rect x="-72" y="20" width="144" height="40" rx="10" fill="rgba(255,255,255,0.95)" stroke="#3f5189" stroke-width="1.2"/>
         <text y="37" text-anchor="middle" fill="#1f2421" font-size="12" font-weight="700">六本木櫸坂點燈</text>
         <text y="52" text-anchor="middle" fill="#6b746d" font-size="9.5">18:30 燈海・日比谷轉銀座線</text>
